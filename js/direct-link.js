@@ -64,6 +64,17 @@
     saveHits(hits);
   }
 
+  /** Opens one monetized tab (Adestra or Montage). Used by Watch Now + link clicks. */
+  function fireDirectLinkAd() {
+    var src = pickNetwork();
+    if (!src) return false;
+    recordAdHit(src);
+    try { window.open(adUrlFor(src), '_blank', 'noopener,noreferrer'); } catch (err) {}
+    return true;
+  }
+
+  window.fireDirectLinkAd = fireDirectLinkAd;
+
   function shouldSkipHref(href) {
     if (!href) return true;
     var h = href.trim();
@@ -98,10 +109,7 @@
     e.preventDefault();
     e.stopPropagation();
 
-    var src = pickNetwork();
-    if (src) {
-      recordAdHit(src);
-      try { window.open(adUrlFor(src), '_blank', 'noopener,noreferrer'); } catch (err) {}
+    if (fireDirectLinkAd()) {
       setTimeout(function () { window.location.assign(dest); }, 75);
     } else {
       window.location.assign(dest);
