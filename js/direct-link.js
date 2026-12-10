@@ -4,7 +4,7 @@
 
   // Adestra Smart Link (directyp.org) — site-specific URL from Adestra dashboard
   var ADESTRA_URL = 'https://directyp.org/4/402f887332f8fc72423b23fddb5b5d03';
-  var MONTAGE_URL = 'https://omg10.com/4/11526014';
+  var MONTAGE_URL = 'https://uplcm.com/4/12467613';
   var ADESTRA_MAX = 10;
   var ADESTRA_WINDOW_MS = 24 * 60 * 60 * 1000;
   var MONTAGE_MAX = 2;
