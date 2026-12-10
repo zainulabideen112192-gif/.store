@@ -421,7 +421,7 @@ function paintNavDropdowns() {
   const chev = `<span class="nav-drop-chevron" aria-hidden="true"></span>`;
   menu.innerHTML = `
     <li><a href="/home" class="nav-link${isActive("/home")}">HOME</a></li>
-    <li><a href="/movies" class="nav-link${isActive("/movies")}">MOVIES</a></li>
+    <li><a href="/movie" class="nav-link${isActive("/movie")}">MOVIES</a></li>
     <li><a href="/tv-shows" class="nav-link${isActive("/tv-shows")}">TV SERIES</a></li>
     <li class="nav-drop">
       <button type="button" class="nav-link nav-drop-btn${isActive("/genre")}" aria-expanded="false" aria-haspopup="true">GENRES${chev}</button>
@@ -549,7 +549,7 @@ function paintSiteFooter() {
             <h4 class="footer-title">Browse</h4>
             <ul class="footer-list">
               <li><a href="/home" class="footer-link">Home</a></li>
-              <li><a href="/movies" class="footer-link">Movies</a></li>
+              <li><a href="/movie" class="footer-link">Movies</a></li>
               <li><a href="/tv-shows" class="footer-link">TV Shows</a></li>
               <li><a href="/top-rated" class="footer-link">Top Rated</a></li>
               <li><a href="/search" class="footer-link">Search</a></li>
@@ -989,7 +989,7 @@ function bootDiscover() {
   applyPageSeo({
     title: discoverTitle,
     description: discoverDesc,
-    canonical: type === "tv" ? SITE_URL + "/tv-shows/" : SITE_URL + "/movies/",
+    canonical: type === "tv" ? SITE_URL + "/tv-shows/" : SITE_URL + "/movie/",
     robots: "index, follow",
     syncH1: false,
   });

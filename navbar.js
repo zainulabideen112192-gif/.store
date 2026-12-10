@@ -3,18 +3,18 @@
 
 (function () {
   const currentPath = window.location.pathname.toLowerCase();
-  const isMovies = currentPath.includes('/movies') || currentPath.includes('/movie/');
+  const isMovies = currentPath.includes('/movie') || currentPath.includes('/movie/');
   const isTV = currentPath.includes('/tv-shows') || currentPath.includes('/tv/');
   const isApp = currentPath.includes('/app') || currentPath.includes('/apk');
   const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
-  const isHome = currentPath === '/' || currentPath === '/home' || currentPath === '/home/' || currentPath.endsWith('/home/index.html') || (currentPath.endsWith('/index.html') && !currentPath.includes('/movies') && !currentPath.includes('/tv-shows')) || currentPath === '';
+  const isHome = currentPath === '/home' || currentPath === '/home/' || currentPath.endsWith('/home/index.html') || (currentPath.endsWith('/index.html') && !currentPath.includes('/movie') && !currentPath.includes('/tv-shows')) || currentPath === '';
 
   const navbarHTML = `
   <header class="sticky top-0 z-40 w-full bg-[#080a0f]/95 backdrop-blur-md border-b border-amber-500/15 transition-all">
     <div class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4">
       
       <!-- Brand Logo -->
-      <a href="/" class="flex items-center gap-2.5 group select-none flex-shrink-0" title="CineHD - Watch Movies & TV Shows Free Online">
+      <a href="/home/" class="flex items-center gap-2.5 group select-none flex-shrink-0" title="CineHD - Watch Movies & TV Shows Free Online">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-[0_0_20px_rgba(245,158,11,0.45)] group-hover:shadow-[0_0_28px_rgba(245,158,11,0.7)] transition-all">
           <div class="w-full h-full bg-[#080a0f] rounded-[10px] flex items-center justify-center">
             <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 ml-0.5 group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
@@ -30,11 +30,11 @@
 
       <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isHome ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Home</a>
-        <a href="/movies" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isMovies ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Movies</a>
+        <a href="/home/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isHome ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Home</a>
+        <a href="/movie" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isMovies ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Movies</a>
         <a href="/tv-shows" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isTV ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">TV Shows</a>
         <a href="/blog/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isBlog ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Blog</a>
-        <a href="/#row-top10" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all">Top 10</a>
+        <a href="/home/#row-top10" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all">Top 10</a>
         <a href="/app" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${isApp ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
           <span>CineHD App</span>
           <span class="px-1.5 py-0.2 rounded text-[10px] font-black bg-amber-500 text-slate-950 uppercase tracking-wider">APK</span>
@@ -104,7 +104,7 @@
     <!-- Navigation Links with Rich Filter Submenus -->
     <nav class="p-4 space-y-1.5 text-sm font-medium flex-grow overflow-y-auto">
       <!-- Home Link -->
-      <a href="/" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${isHome ? 'bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
+      <a href="/home/" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${isHome ? 'bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
         <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </a>
@@ -112,7 +112,7 @@
       <!-- Movies with Submenu Accordion -->
       <div>
         <div class="flex items-center justify-between rounded-xl ${isMovies ? 'bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
-          <a href="/movies" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 flex-grow">
+          <a href="/movie" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 flex-grow">
             <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
             <span>Movies</span>
           </a>
@@ -121,10 +121,10 @@
           </button>
         </div>
         <div id="movies-subnav" class="${isMovies ? '' : 'hidden'} pl-10 pr-3 py-1 space-y-1 text-xs text-slate-400">
-          <a href="/movies?sort=revenue.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎟️ Box Office Hits</a>
-          <a href="/movies?rating=8&sort=vote_average.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🏆 IMDb 8+ Masterpieces</a>
-          <a href="/movies?genre=28" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">⚡ Action &amp; Sci-Fi</a>
-          <a href="/movies?year=2026" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎬 In Theaters (2026)</a>
+          <a href="/movie?sort=revenue.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎟️ Box Office Hits</a>
+          <a href="/movie?rating=8&sort=vote_average.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🏆 IMDb 8+ Masterpieces</a>
+          <a href="/movie?genre=28" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">⚡ Action &amp; Sci-Fi</a>
+          <a href="/movie?year=2026" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎬 In Theaters (2026)</a>
         </div>
       </div>
 
@@ -148,13 +148,13 @@
       </div>
 
       <!-- Top 10 Link -->
-      <a href="/#row-top10" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+      <a href="/home/#row-top10" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
         <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span>Top 10 Today</span>
       </a>
 
       <!-- 4K Spotlight Link -->
-      <a href="/#row-widescreen-spotlight" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+      <a href="/home/#row-widescreen-spotlight" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
         <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
         <span>4K Spotlight</span>
       </a>
@@ -230,7 +230,7 @@
             } else if (isHome && window.openSearchModal) {
               window.openSearchModal(val);
             } else {
-              window.location.href = '/movies?search=' + encodeURIComponent(val);
+              window.location.href = '/movie?search=' + encodeURIComponent(val);
             }
           }
         }

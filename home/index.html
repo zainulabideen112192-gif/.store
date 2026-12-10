@@ -28,7 +28,7 @@
   <!-- ============================================================ -->
   <!-- 2. CANONICAL & ROBOTS DIRECTIVES                             -->
   <!-- ============================================================ -->
-  <link rel="canonical" href="https://cinehd.store/">
+  <link rel="canonical" href="https://cinehd.store/home/">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
@@ -47,7 +47,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CineHD">
-  <meta property="og:url" content="https://cinehd.store/">
+  <meta property="og:url" content="https://cinehd.store/home/">
   <meta property="og:title" content="CineHD Store: Stream Free 4K Movies &amp; TV Series Online">
   <meta property="og:description" content="Discover and stream thousands of movies and full TV series free in HD &amp; 4K on CineHD Store (cinehd.store). Zero registration—watch on web or Android APK.">
   <meta property="og:image" content="https://cinehd.store/og-image.jpg">
@@ -81,7 +81,7 @@
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://cinehd.store/movies?search={search_term_string}"
+            "urlTemplate": "https://cinehd.store/movie?search={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }
@@ -338,19 +338,19 @@
           <span>🔥</span>
           <span>Daily Top 10</span>
         </a>
-        <a href="/movies?genre=action" class="capsule-pill">
+        <a href="/movie?genre=action" class="capsule-pill">
           <span>⚔️</span>
           <span>Action Hits</span>
         </a>
-        <a href="/movies?genre=scifi" class="capsule-pill">
+        <a href="/movie?genre=scifi" class="capsule-pill">
           <span>🚀</span>
           <span>Sci-Fi Worlds</span>
         </a>
-        <a href="/movies?genre=horror" class="capsule-pill">
+        <a href="/movie?genre=horror" class="capsule-pill">
           <span>💀</span>
           <span>Dark Thrillers</span>
         </a>
-        <a href="/movies?genre=animation" class="capsule-pill">
+        <a href="/movie?genre=animation" class="capsule-pill">
           <span>🍿</span>
           <span>Anime Vault</span>
         </a>
@@ -358,7 +358,7 @@
           <span>📺</span>
           <span>Binge Series</span>
         </a>
-        <a href="/movies?sort=rating" class="capsule-pill">
+        <a href="/movie?sort=rating" class="capsule-pill">
           <span>★</span>
           <span>Rated 8.0+</span>
         </a>
@@ -489,7 +489,7 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="/movies/" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
+          <a href="/movie/" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
             <span>View All</span>
             <svg class="w-3.5 h-3.5 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
@@ -773,7 +773,7 @@
         
         <!-- Col 1: Brand & Bio -->
         <div class="space-y-3 md:col-span-1">
-          <a href="/" class="flex items-center gap-2.5 select-none" title="CineHD Home">
+          <a href="/home/" class="flex items-center gap-2.5 select-none" title="CineHD Home">
             <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.4)]">
               <svg class="w-4 h-4 fill-slate-950 ml-0.5" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
             </div>
@@ -788,11 +788,11 @@
         <div>
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Explore</h4>
           <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/" class="hover:text-amber-400 transition-colors">Home</a></li>
-            <li><a href="/movies/" class="hover:text-amber-400 transition-colors">Movie Collection</a></li>
+            <li><a href="/home/" class="hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="/movie/" class="hover:text-amber-400 transition-colors">Movie Collection</a></li>
             <li><a href="/tv-shows/" class="hover:text-amber-400 transition-colors">TV Series Hub</a></li>
             <li><a href="/blog/" class="hover:text-amber-400 transition-colors">Blog &amp; Lists</a></li>
-            <li><a href="/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Chart</a></li>
+            <li><a href="/home/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Chart</a></li>
             <li><a href="/app" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span class="text-amber-400 font-bold">CineHD App</span></a></li>
           </ul>
         </div>
@@ -801,11 +801,11 @@
         <div>
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Popular Genres</h4>
           <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/movies?genre=28" class="hover:text-amber-400 transition-colors">Action &amp; Adventure</a></li>
-            <li><a href="/movies?genre=878" class="hover:text-amber-400 transition-colors">Sci-Fi &amp; Fantasy</a></li>
-            <li><a href="/movies?genre=35" class="hover:text-amber-400 transition-colors">Comedy &amp; Satire</a></li>
-            <li><a href="/movies?genre=27" class="hover:text-amber-400 transition-colors">Horror &amp; Thriller</a></li>
-            <li><a href="/movies?genre=16" class="hover:text-amber-400 transition-colors">Anime &amp; Animation</a></li>
+            <li><a href="/movie?genre=28" class="hover:text-amber-400 transition-colors">Action &amp; Adventure</a></li>
+            <li><a href="/movie?genre=878" class="hover:text-amber-400 transition-colors">Sci-Fi &amp; Fantasy</a></li>
+            <li><a href="/movie?genre=35" class="hover:text-amber-400 transition-colors">Comedy &amp; Satire</a></li>
+            <li><a href="/movie?genre=27" class="hover:text-amber-400 transition-colors">Horror &amp; Thriller</a></li>
+            <li><a href="/movie?genre=16" class="hover:text-amber-400 transition-colors">Anime &amp; Animation</a></li>
           </ul>
         </div>
 

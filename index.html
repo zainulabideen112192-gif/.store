@@ -1,836 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-  
-  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="0eHPziFg3kOL2uM-ZDLnHd6muEe48ko2oVuikoE6nd8" />
-
-  <!-- ============================================================ -->
-  <!-- CRITICAL LCP DISCOVERY: Immediate Preconnects                 -->
-  <!-- ============================================================ -->
-  <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
-  <link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
-  <link rel="dns-prefetch" href="https://image.tmdb.org">
-  <link rel="dns-prefetch" href="https://api.themoviedb.org">
-  <link id="hero-preload-link" rel="preload" as="image" href="https://image.tmdb.org/t/p/w780/4NxnrRmI7goXMsRASwSegf50MC8.jpg" fetchpriority="high">
-  <!-- Dynamic hero image chosen from live cache / TMDB trending -->
-
-  <!-- ============================================================ -->
-  <!-- 1. PRIMARY HIGH-CTR SEO TITLES & META TAGS                  -->
-  <!-- ============================================================ -->
-  <title>CineHD Store: Stream Free 4K Movies &amp; TV Series Online</title>
-  <meta name="description" content="Discover and stream thousands of movies and full TV series free in HD &amp; 4K on CineHD Store (cinehd.store). Zero registration—watch on web or Android APK.">
-  <meta name="keywords" content="cinehd store, cinehd.store, cine hd movies, free 4k movie streaming, watch series online free, cinehd android app, free cinema site, stream hd movies">
-
-  <!-- ============================================================ -->
-  <!-- 2. CANONICAL & ROBOTS DIRECTIVES                             -->
-  <!-- ============================================================ -->
+  <title>CineHD Store | Stream Movies and TV Free</title>
+  <meta name="description" content="CineHD Store is your entry to free HD and 4K movies and series. Jump to home for playback and search.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://cinehd.store/">
-  <meta name="robots" content="noindex, follow">
-  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-
-  <!-- ============================================================ -->
-  <!-- 3. BRAND, MOBILE & THEME DISPLAY                             -->
-  <!-- ============================================================ -->
-  <meta name="theme-color" content="#080a0f">
-  <meta name="msapplication-TileColor" content="#080a0f">
-  <meta name="rating" content="general">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261126_gold">
-  <link rel="manifest" href="/manifest.json">
-
-  <!-- ============================================================ -->
-  <!-- 4. OPEN GRAPH META                                           -->
-  <!-- ============================================================ -->
-  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CineHD">
   <meta property="og:url" content="https://cinehd.store/">
-  <meta property="og:title" content="CineHD Store: Stream Free 4K Movies &amp; TV Series Online">
-  <meta property="og:description" content="Discover and stream thousands of movies and full TV series free in HD &amp; 4K on CineHD Store (cinehd.store). Zero registration—watch on web or Android APK.">
+  <meta property="og:title" content="CineHD Store | Stream Movies and TV Free">
+  <meta property="og:description" content="CineHD Store is your entry to free HD and 4K movies and series. Jump to home for playback and search.">
   <meta property="og:image" content="https://cinehd.store/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/jpeg">
-
-  <!-- ============================================================ -->
-  <!-- 5. TWITTER CARD                                              -->
-  <!-- ============================================================ -->
+  <meta property="og:site_name" content="CineHD Store">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CineHD Store: Stream Free 4K Movies &amp; TV Series Online">
-  <meta name="twitter:description" content="Discover and stream thousands of movies and full TV series free in HD &amp; 4K on CineHD Store (cinehd.store). Zero registration—watch on web or Android APK.">
+  <meta name="twitter:title" content="CineHD Store | Stream Movies and TV Free">
+  <meta name="twitter:description" content="CineHD Store is your entry to free HD and 4K movies and series. Jump to home for playback and search.">
   <meta name="twitter:image" content="https://cinehd.store/og-image.jpg">
-
-  <!-- ============================================================ -->
-  <!-- 6. STRUCTURED DATA (Schema.org JSON-LD)                      -->
-  <!-- ============================================================ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://cinehd.store/#website",
-        "url": "https://cinehd.store/",
-        "name": "CineHD",
-        "alternateName": ["CineHD Movies", "CineHD Streaming", "CineHD 4K"],
-        "description": "Curated online streaming hub to watch free 1080p and 4K movies and complete TV shows without creating an account.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://cinehd.store/movies?search={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://cinehd.store/#organization",
-        "name": "CineHD",
-        "url": "https://cinehd.store/",
-        "logo": "https://cinehd.store/favicon.svg?v=20261126_gold"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://cinehd.store/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does watching on CineHD Store cost anything?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not a cent. CineHD Store (cinehd.store) is completely free—no subscriptions, no free-trial traps, and no sign-up required."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are movies and shows available in 4K Ultra HD?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. CineHD Store supports high-bitrate 1080p Full HD and 4K Ultra HD streams across multiple fast server nodes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which devices can stream CineHD Store?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can stream in any modern browser on PCs, Macs, iPhones, iPads, Android devices, and Smart TVs, or use our Android APK on Firestick and Android TV."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <link rel="stylesheet" href="/tailwind.min.css">
-
-  <!-- High-Performance Theme Stylesheet -->
-  <link rel="stylesheet" href="/theme.css">
-
-  <!-- Inline Critical CSS for Instant Paint (Zero FOUT / Zero CLS) -->
-  <style>
-    body { background-color: #080a0f; color: #fff; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    .hero-billboard { min-height: 60vh; position: relative; background: #080a0f; }
-    @media (min-width: 768px) {
-      .hero-billboard { min-height: 82vh; }
-    }
-    .hero-img-lcp { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-  </style>
-
-  <!-- Non-blocking script loading & Content Filter Shield -->
-  <script src="/content-filter.js" defer></script>
-  <script src="/client-shield.js" defer></script>
-  <script src="/engine.js" defer></script>
-<!-- SEO_INDEX_PACK_v1 -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://cinehd.store/#website",
-        "url": "https://cinehd.store/",
-        "name": "CineHD",
-        "description": "Watch free movies and TV shows online in HD.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://cinehd.store/movies?search={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://cinehd.store/#organization",
-        "name": "CineHD",
-        "url": "https://cinehd.store/",
-        "logo": "https://cinehd.store/og-image.jpg"
-      }
-    ]
-  }
-  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261126_gold">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/goojara-landing.css">
 </head>
-<body class="bg-[#080a0f] text-white selection:bg-amber-500 selection:text-black min-h-screen flex flex-col antialiased">
+<body>
+  <div class="goojara-landing">
+    <header class="navbar site-header">
+      <div class="nav-container nav-inner">
+        <a class="brand" href="/" aria-label="CineHD Store">
+          <img src="/assets/cinehd-logo.png" width="168" height="52" alt="CineHD Store logo">
+        </a>
+        <ul class="nav-links">
+          <li><a href="/home/">HOME</a></li>
+          <li><a href="/movie/">MOVIES</a></li>
+          <li><a href="/tv-shows/">TV SHOWS</a></li>
+          <li><a href="/blog/">BLOG</a></li>
+          <li><a href="/home/#row-top10">TOP 10</a></li>
+          <li><a href="/app">CINEHD APP</a></li>
+        </ul>
+        <form class="nav-search" data-search="true" action="/home/" method="get">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <label class="sr-only" for="nav-q">Search</label>
+          <input id="nav-q" type="search" name="q" placeholder="Search movies and series...">
+        </form>
+      </div>
+    </header>
 
-  <!-- Accessible Skip Link -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:p-3 focus:bg-amber-500 focus:text-black focus:font-bold focus:rounded">Jump to content</a>
-
-  <!-- Universal Header (Single-file component) -->
-  <div id="universal-header"></div>
-  <script src="/navbar.js?v=20261207"></script>
-
-  <!-- LIVE SEARCH RESULTS MODAL -->
-  <div id="search-results-modal" class="fixed inset-0 z-50 bg-[#080a0f]/95 backdrop-blur-xl pt-20 px-4 sm:px-8 lg:px-14 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Search Results">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex items-center justify-between mb-8 pb-4 border-b border-amber-500/20 gap-4">
-        <!-- Title -->
-        <h3 class="text-xl sm:text-2xl font-black text-white whitespace-nowrap flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-          <span>Search Results</span>
-        </h3>
-
-        <!-- Search Input -->
-        <div class="relative flex-grow max-w-md mx-2 sm:mx-4">
-          <svg class="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input 
-            type="text" 
-            id="modal-search-input" 
-            placeholder="Search movies, TV shows, actors..." 
-            class="w-full pl-10 pr-9 py-2.5 bg-[#131822] border border-amber-500/30 rounded-full text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50 transition-all"
-            aria-label="Edit search query"
-          />
-          <button id="modal-search-clear" onclick="clearModalSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" title="Clear text">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+    <main>
+      <section class="hero content-wrap">
+        <div class="hero-logo">
+          <img src="/assets/cinehd-logo.png" width="180" height="56" alt="CineHD Store logo">
         </div>
+        <h1>Welcome to CineHD Store</h1>
+        <p class="hero-lead" style="max-width:36rem;margin:0.75rem auto 1.25rem;text-align:center;color:#cbd5e1;font-size:1.05rem;line-height:1.5">Browse this guide then open home for trending rows new releases and full season lists.</p>
+        <a class="cta-pill hero-cta" href="/home/">
+          <span>Open streaming home</span>
+        </a>
+      </section>
 
-        <!-- Close Button -->
-        <button onclick="closeSearchModal()" class="p-2 rounded-full hover:bg-white/10 text-slate-300 hover:text-amber-400 transition-colors" aria-label="Close search">
-          <svg class="w-6 h-6 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
+      <section class="page-main">
+        <article class="article content-wrap">
+        <h2 id="welcome">About CineHD Store</h2>
+        <p>CineHD Store lists free movies and TV you can watch in the browser on phone tablet laptop or TV browser. No account and no subscription.</p>
+        <p>This landing page is the front door. The main catalog with hero rows search and players lives on <a href="/home/"><strong>home</strong></a>.</p>
+        <h3>What you get</h3>
+        <p>1080p and 4K streams when sources allow. Movies pages TV pages genres and a dedicated Android APK page on cinehd.store.</p>
+        <div class="table-wrap"><table><thead><tr><th>Section</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><a href="/home/">Home</a></td><td>Trending hero and rows</td></tr>
+<tr><td><a href="/movie/">Movies</a></td><td>Film library</td></tr>
+<tr><td><a href="/tv-shows/">TV Shows</a></td><td>Series and seasons</td></tr>
+<tr><td><a href="/app">App</a></td><td>Android APK info</td></tr>
+</tbody></table></div>
+        <h2 id="movies">Movies</h2>
+        <p>Open the movies area for genres new theatrical picks and long running franchises. Detail pages link straight to the player.</p>
+        <h2 id="tv-shows">TV shows</h2>
+        <p>Series hubs list seasons and episodes where available. Use home search if you already know the title.</p>
+        <h2 id="devices">Devices</h2>
+        <p>Modern Chrome Safari Edge and Smart TV browsers work. For Android install the CineHD app from the app page.</p>
+        <h2 id="faq">Quick answers</h2>
+        <p><strong>Is it free?</strong> Yes. CineHD Store does not charge cards or force signup.</p>
+        <p><strong>4K?</strong> Many titles play in HD and 4K when the stream supports it.</p>
+        <p>Ready to watch? <a href="/home/"><strong>Go to home</strong></a> and pick a title.</p>
+        <div class="card-links">
+<a href="/home/">Home catalog<span>Start streaming</span></a>
+<a href="/movie/">Movies<span>Film grids</span></a>
+<a href="/tv-shows/">TV Shows<span>Series lists</span></a>
+<a href="/app">CineHD App<span>APK download</span></a>
+</div>
+        </article>
+      </section>
+    </main>
 
-      <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 pb-20">
-        <!-- Results injected dynamically -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="cta-pill footer-cta" href="/home/">
+          <span>Enter home catalog</span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="/">Landing</a></li>
+          <li><a href="/home/">Home</a></li>
+          <li><a href="/movie/">Movies</a></li>
+          <li><a href="/tv-shows/">TV Shows</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+        <p class="footer-copy">&copy; <span id="y"></span> <a href="/">CineHD Store</a>. Stream responsibly.</p>
       </div>
-    </div>
+    </footer>
   </div>
-
-  <main id="main-content" class="flex-grow">
-
-    <!-- ============================================================ -->
-    <!-- CINEMA-STYLE LCP HERO BILLBOARD (Static Single Featured Title) -->
-    <!-- ============================================================ -->
-    <section class="hero-billboard h-[65vh] sm:h-[84vh] lg:h-[94vh] w-full overflow-hidden relative" data-hero-synced="2026-12-07">
-      <!-- HERO IMAGE: Direct trending title populated with zero layout shift -->
-      <img 
-        id="hero-backdrop-img"
-        src="https://image.tmdb.org/t/p/w780/4NxnrRmI7goXMsRASwSegf50MC8.jpg"
-        alt="Avengers: Doomsday"
-        class="hero-img-lcp absolute inset-0 filter brightness-[0.85] object-cover w-full h-full"
-        fetchpriority="high"
-        decoding="async"
-        width="1700"
-        height="950"
-      />
-
-      <!-- Gradient Vignettes: Left Darkness & Bottom Fade -->
-      <div class="hero-vignette absolute inset-0"></div>
-      <div class="hero-bottom-fade absolute inset-x-0 bottom-0 h-44 sm:h-64"></div>
-
-      <!-- Hero Content -->
-      <div class="relative z-10 h-full max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col justify-end pb-12 sm:pb-20 lg:pb-24">
-        <div class="max-w-3xl space-y-2.5 sm:space-y-4">
-          
-          <!-- Eyebrow Badges -->
-          <div class="flex items-center gap-2">
-            <span id="hero-badge-rank" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-[0_0_14px_rgba(245,158,11,0.5)]">#1 Most Watched Today</span>
-            <span id="hero-badge-type" class="text-[10px] sm:text-xs font-bold tracking-widest text-slate-300 uppercase">Feature Film</span>
-          </div>
-
-          <!-- Bold Dynamic Hero Title -->
-          <h2 id="hero-movie-title" class="text-2xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] uppercase drop-shadow-2xl">Avengers: Doomsday</h2>
-
-          <!-- Metadata Badges Row -->
-          <div class="flex items-center gap-1.5 sm:gap-2.5 text-xs font-semibold text-slate-300 flex-wrap">
-            <span id="hero-movie-imdb" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-400 font-bold flex items-center gap-1 text-[11px] sm:text-xs">&#9733; 7.8 TMDB</span>
-            <span id="hero-movie-year" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-white font-medium text-[11px] sm:text-xs">2026</span>
-            <span id="hero-movie-duration" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 font-medium text-[11px] sm:text-xs">2h 08m</span>
-            <span id="hero-movie-quality" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">4K Ultra HD</span>
-            <!-- Dynamic Genre Badges -->
-            <div id="hero-genre-pills" class="inline-flex items-center gap-1.5 sm:gap-2">
-              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 text-[10px] sm:text-[11px] font-medium">Action</span>
-              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 text-[10px] sm:text-[11px] font-medium">Comedy</span>
-            </div>
-          </div>
-
-          <!-- Hero Synopsis -->
-          <p id="hero-movie-desc" class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed line-clamp-2 sm:line-clamp-3 drop-shadow max-w-2xl font-normal">Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they&#039;ve ever encountered.</p>
-
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-            <button id="hero-play-btn" onclick="window.location.href='/details?id=533535&amp;type=movie'" class="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black rounded-full flex items-center gap-2 text-xs sm:text-sm transition-all transform active:scale-95 shadow-[0_0_25px_rgba(245,158,11,0.5)] cursor-pointer">
-              <svg class="w-4 h-4 fill-slate-950" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Stream in 4K</span>
-            </button>
-            <button id="hero-explore-btn" onclick="window.location.href='/details?id=533535&amp;type=movie'" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-[#131822]/80 hover:bg-[#1a2230] text-white font-bold text-xs sm:text-sm border border-amber-500/25 hover:border-amber-400/60 backdrop-blur-md flex items-center gap-2 transition-all cursor-pointer">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Synopsis &amp; Cast</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- HERO INSTANT CACHE RENDER (CineHD 0ms First-Paint Engine) -->
-    <script>
-      (function() {
-        try {
-          var raw = localStorage.getItem('cinehd_live_cache_v3') || localStorage.getItem('cinehd_live_cache_v2');
-          if (!raw) return;
-          var cache = JSON.parse(raw);
-          var hero = (cache.top10 && cache.top10[0]) || (cache.trendingMovies && cache.trendingMovies[0]);
-          if (!hero) return;
-
-          var heroImg = document.querySelector('.hero-img-lcp');
-          var heroTitle = document.getElementById('hero-movie-title');
-          var heroDesc = document.getElementById('hero-movie-desc');
-          var heroImdb = document.getElementById('hero-movie-imdb');
-          var heroYear = document.getElementById('hero-movie-year');
-          var heroPlay = document.getElementById('hero-play-btn');
-          var heroExplore = document.getElementById('hero-explore-btn');
-
-          var type = hero.mediaType || (hero.category === 'Series' ? 'tv' : 'movie');
-          var url = '/details?id=' + encodeURIComponent(hero.id) + '&type=' + encodeURIComponent(type);
-
-          if (heroImg && hero.backdrop) { 
-            heroImg.src = hero.backdrop; 
-            heroImg.alt = hero.title; 
-          }
-          if (heroTitle) heroTitle.textContent = hero.title;
-          if (heroDesc) heroDesc.textContent = hero.description || '';
-          if (heroImdb) heroImdb.innerHTML = '? ' + (hero.imdb || '8.5') + ' TMDB';
-          if (heroYear) heroYear.textContent = hero.year || '2026';
-          if (heroPlay) heroPlay.onclick = function() { window.location.href = url; };
-          if (heroExplore) heroExplore.onclick = function() { window.location.href = url; };
-        } catch(e) {}
-      })();
-    </script>
-
-    <!-- ============================================================ -->
-    <!-- QUICK MOOD & GENRE CAPSULE STRIP                             -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 -mt-4 sm:-mt-6 relative z-20">
-      <div class="capsule-strip py-2">
-        <a href="#row-widescreen-spotlight" class="capsule-pill active">
-          <span>✨</span>
-          <span>4K Picks</span>
-        </a>
-        <a href="#row-top10" class="capsule-pill">
-          <span>🔥</span>
-          <span>Daily Top 10</span>
-        </a>
-        <a href="/movies?genre=action" class="capsule-pill">
-          <span>⚔️</span>
-          <span>Action Hits</span>
-        </a>
-        <a href="/movies?genre=scifi" class="capsule-pill">
-          <span>🚀</span>
-          <span>Sci-Fi Worlds</span>
-        </a>
-        <a href="/movies?genre=horror" class="capsule-pill">
-          <span>💀</span>
-          <span>Dark Thrillers</span>
-        </a>
-        <a href="/movies?genre=animation" class="capsule-pill">
-          <span>🍿</span>
-          <span>Anime Vault</span>
-        </a>
-        <a href="#section-series" class="capsule-pill">
-          <span>📺</span>
-          <span>Binge Series</span>
-        </a>
-        <a href="/movies?sort=rating" class="capsule-pill">
-          <span>★</span>
-          <span>Rated 8.0+</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 1: 16:9 WIDESCREEN "4K ULTRA HD SPOTLIGHT"            -->
-    <!-- Inspired by Movie-Box & SVOD Premium Aesthetic              -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-widescreen">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>4K Cinema Showcase</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-amber-400 to-amber-600 text-slate-950 uppercase tracking-wider ml-1">Ultra-Sharp 4K</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Handpicked films presented in stunning 4K clarity with rich, high-bitrate sound.</p>
-        </div>
-        
-        <!-- Rail Nav Chevrons -->
-        <div class="hidden sm:flex items-center gap-2">
-          <button onclick="scrollRow('row-widescreen-spotlight', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-widescreen-spotlight', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 16:9 Widescreen Rail Container -->
-      <div class="relative">
-        <div id="row-widescreen-spotlight" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 2: TOP 10 TODAY (Stylized Gold Numbers)               -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="row-top10-section">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Top 10 Chart</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">What audiences on CineHD Store are streaming most over the last 24 hours.</p>
-        </div>
-
-        <!-- Rail Nav Chevrons -->
-        <div class="hidden sm:flex items-center gap-2">
-          <button onclick="scrollRow('row-top10', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-top10', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Top 10 Rail -->
-      <div class="relative">
-        <div id="row-top10" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 3: INTERACTIVE TABBED SLIDER (Movies vs TV Series)    -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-tabbed">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Popular in Film &amp; Television</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Flip effortlessly between major theatrical hits and must-watch TV series.</p>
-        </div>
-
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <!-- Interactive Segmented Switcher -->
-          <div class="tab-switcher">
-            <button id="tab-btn-movies" onclick="switchTab('movies')" class="tab-btn active">
-              🎬 Trending Movies
-            </button>
-            <button id="tab-btn-tv" onclick="switchTab('tv')" class="tab-btn">
-              📺 Top TV Series
-            </button>
-          </div>
-
-          <!-- Rail Nav Chevrons -->
-          <div class="hidden sm:flex items-center gap-2">
-            <button onclick="scrollRow('row-tabbed-slider', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-              <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button onclick="scrollRow('row-tabbed-slider', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-              <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabbed Rail -->
-      <div class="relative">
-        <div id="row-tabbed-slider" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 4: LATEST 4K RELEASES & JUST ADDED                   -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-latest">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Fresh 4K Additions</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Newly arrived releases and upgraded HD favorites added to the vault.</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="/movies/" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
-            <span>View All</span>
-            <svg class="w-3.5 h-3.5 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <button onclick="scrollRow('row-latest', 'left')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-latest', 'right')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Latest Rail -->
-      <div class="relative">
-        <div id="row-latest" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 5: BINGE-WORTHY TV SERIES & COMPLETE SEASONS           -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-series">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Binge-Ready TV Shows &amp; Full Seasons</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Dive into complete series, gripping limited dramas, and anime in 4K UHD.</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="/tv-shows/" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
-            <span>View All</span>
-            <svg class="w-3.5 h-3.5 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <button onclick="scrollRow('row-series', 'left')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-series', 'right')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- TV Series Rail -->
-      <div class="relative">
-        <div id="row-series" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- OFFICIAL STREAMING HUB (VISIBLE SEO H1)                      -->
-    <!-- ============================================================ -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20">
-      <div class="space-y-4">
-        <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[10px] sm:text-xs font-black uppercase tracking-widest">
-          Your Free Cinema Hub
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-          CineHD Store — Watch Free 4K Movies &amp; Complete TV Shows Online
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-          Turn any screen into a personal theater with CineHD Store (cinehd.store). Stream thousands of newly released films, binge-worthy television series, and beloved classics in sharp 1080p and 4K Ultra HD—complete with multi-language subtitles, flexible server choices, and zero subscription hurdles.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- E-E-A-T HOMEPAGE EDITORIAL CONTENT                           -->
-    <!-- ============================================================ -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 space-y-8">
-      <div class="p-6 sm:p-10 rounded-2xl bg-[#0e121a] border border-amber-500/20 shadow-2xl space-y-8">
-
-
-        <div class="space-y-4">
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Built for viewers who hate cluttered menus and paywalls, CineHD Store makes finding your next watch effortless. Whether you know us as CineHD or Cine HD, the entire catalog opens right inside your browser with no sign-up forms, passwords, or hidden fees.
-          </p>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Jump straight into tonight&apos;s trending blockbuster, catch up on a critically acclaimed drama, or explore curated genre rows from the homepage. Prefer watching from your couch or commute? Grab the <a href="/app" class="text-amber-400 hover:underline font-semibold">CineHD App</a> for a tailored Android, Firestick, and Smart TV experience.
-          </p>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">How CineHD Store Brings Free Cinema to Your Screen</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            CineHD Store operates as an organized digital streaming index for on-demand films and television. Instead of forcing you through registration walls or monthly billing cycles, cinehd.store connects your browser to fast external streaming servers.
-          </p>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Each title page is cleanly laid out with synopsis details, ratings, and multiple backup video sources, letting you press play within seconds of landing on the site.
-          </p>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Explore a Massive Catalog of Films &amp; Series</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">From weekend popcorn blockbusters to slow-burn international cinema, CineHD Store keeps its shelves stocked across every major category:</p>
-          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base">
-            <li><strong class="text-white">Movies for Every Mood:</strong> High-octane action, sci-fi epics, comedies, spine-chilling horror, mysteries, and family animations.</li>
-            <li><strong class="text-white">Complete Television Runs:</strong> Multi-season dramas, sitcoms, miniseries, and freshly aired weekly episodes.</li>
-            <li><strong class="text-white">International &amp; Subbed Picks:</strong> World cinema, Asian dramas, and anime complete with multi-language caption options.</li>
-          </ul>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Take CineHD Store to Your TV with the CineHD APK</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            For big-screen living-room viewing or faster mobile access, download the official <a href="/app" class="text-amber-400 hover:underline font-semibold">CineHD APK</a> from CineHD Store. Engineered for Android phones, tablets, Amazon Firestick, and Android TV, the app delivers the same expansive catalog with remote-friendly navigation.
-          </p>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Stream Effortlessly Across All Your Devices</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">No downloads or browser extensions are needed to watch on cinehd.store. The responsive player scales cleanly to fit whatever screen is in front of you:</p>
-          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base">
-            <li><strong class="text-white">Windows &amp; Mac Computers:</strong> Runs smoothly on Chrome, Safari, Firefox, and Edge.</li>
-            <li><strong class="text-white">iPhones &amp; iPads:</strong> Enjoy instant full-screen streaming directly inside Safari or mobile browsers.</li>
-            <li><strong class="text-white">Android Devices:</strong> Watch straight from Chrome or install our dedicated APK for one-tap convenience.</li>
-            <li><strong class="text-white">Smart TVs:</strong> Open cinehd.store in your TV&apos;s native web browser to stream without extra hardware.</li>
-          </ul>
-        </div>
-
-        <div class="space-y-4 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Smart Playback Controls, Backup Servers &amp; Captions</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">CineHD Store puts you in charge of your stream quality and language settings right inside the video window.</p>
-          <h3 class="text-base sm:text-lg font-bold text-amber-400">Backup Servers &amp; Flexible Resolution</h3>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Traffic spikes happen, which is why every movie and episode includes multiple playback servers. If a stream ever hesitates, switch to an alternate server in one click. You can stream in crisp 4K Ultra HD on fast home Wi-Fi or dial back to 1080p/720p when watching on the go.
-          </p>
-          <h3 class="text-base sm:text-lg font-bold text-amber-400">Customizing Subtitles &amp; Languages</h3>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Need captions? Click the subtitle icon at the bottom right of the player to turn them on. For titles carrying multiple language tracks, open the player settings menu to switch languages on the fly.
-          </p>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Start Watching on CineHD Store in 4 Quick Steps</h2>
-          <ol class="list-decimal pl-5 space-y-2 text-slate-300 text-sm sm:text-base">
-            <li>Open <a href="https://cinehd.store/" class="text-amber-400 hover:underline font-semibold">https://cinehd.store</a> in your preferred web browser.</li>
-            <li>Browse the curated homepage rows or type a title into the search bar.</li>
-            <li>Select the film or TV episode you want to watch.</li>
-            <li>Choose a fast server, toggle subtitles if desired, and enjoy the show.</li>
-          </ol>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Quick Fixes for Lag, Buffering, or Loading Glitches</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            If a video pauses or refuses to start, select a different server inside the player. If playback still stutters, step the resolution down one level, clear your browser&apos;s temporary cache, or reload the tab while checking your Wi-Fi stability.
-          </p>
-        </div>
-
-        <div class="space-y-3 pt-4 border-t border-white/10">
-          <h2 class="text-lg sm:text-2xl font-black text-white">Private, Worry-Free Viewing on CineHD Store</h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Because CineHD Store never collects sign-up credentials, email addresses, or card numbers, your movie nights stay completely private. Save <a href="https://cinehd.store/" class="text-amber-400 hover:underline font-semibold">https://cinehd.store</a> to your bookmarks so you always return to the genuine portal instead of unverified copycat domains.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- INTERACTIVE FAQ ACCORDION (Google Rich Snippets SEO)         -->
-    <!-- ============================================================ -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14">
-      <div class="space-y-6">
-        <div class="text-center space-y-2">
-          <h2 class="text-2xl sm:text-3xl font-black text-white">CineHD Store — Frequently Asked Questions</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Everything you should know before pressing play on cinehd.store</p>
-        </div>
-
-        <div class="space-y-3">
-
-          <!-- FAQ 1 -->
-          <!-- FAQs -->
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>Does watching on CineHD Store cost anything?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Not a cent. CineHD Store (cinehd.store) is completely free—no subscriptions, no free-trial traps, and no sign-up required.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>Are movies and shows available in 4K Ultra HD?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Yes. CineHD Store supports high-bitrate 1080p Full HD and 4K Ultra HD streams across multiple fast server nodes.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>Which devices can stream CineHD Store?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                You can stream in any modern browser on PCs, Macs, iPhones, iPads, Android devices, and Smart TVs, or use our Android APK on Firestick and Android TV.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>Is it safe to browse the CineHD Store without registering?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Yes. No account means no personal or financial data is ever shared. Simply stick to the official cinehd.store domain and avoid unverified external pop-ups.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>How do I get the official CineHD APK?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Visit our dedicated <a href="/app" class="text-amber-400 hover:underline font-semibold">CineHD App page</a> on cinehd.store to download the latest verified Android &amp; TV release with step-by-step setup instructions.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>What should I do if a movie buffers or won&apos;t load?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Try switching to another server in the player, lowering the resolution slightly, or clearing your browser cache and refreshing.
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-white/10 overflow-hidden">
-            <button onclick="toggleFaq(this)" class="chd-faq-bar w-full px-6 py-4 text-left flex items-center justify-between text-sm sm:text-base font-bold text-white transition-colors" aria-expanded="false">
-              <span>How do I enable or switch subtitles?</span>
-              <svg class="faq-chevron w-5 h-5 text-amber-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="chd-faq-content px-6 bg-[#080a0f]">
-              <div class="py-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5">
-                Click the subtitle/CC button on the bottom bar of the video player, then pick your preferred language track from the menu.
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ============================================================ -->
-  <!-- UNIVERSAL FOOTER                                             -->
-  <!-- ============================================================ -->
-    <!-- ============================================================ -->
-  <!-- UNIVERSAL CINEHD FOOTER                                      -->
-  <!-- ============================================================ -->
-  <footer class="mt-20 border-t border-amber-500/15 bg-[#080a0f] py-14 text-slate-400 text-xs sm:text-sm mt-auto">
-    <div class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
-        
-        <!-- Col 1: Brand & Bio -->
-        <div class="space-y-3 md:col-span-1">
-          <a href="/" class="flex items-center gap-2.5 select-none" title="CineHD Home">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.4)]">
-              <svg class="w-4 h-4 fill-slate-950 ml-0.5" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-            </div>
-            <span class="text-xl font-black text-white font-sans tracking-wider">CINE<span class="text-amber-400 ml-1">HD</span></span>
-          </a>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            CineHD Store (cinehd.store) is your all-in-one online cinema lounge, bringing thousands of curated movies and complete TV series to your screen in crisp 1080p and 4K Ultra HD—free and without sign-ups.
-          </p>
-        </div>
-
-        <!-- Col 2: Navigation -->
-        <div>
-          <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Explore</h4>
-          <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/" class="hover:text-amber-400 transition-colors">Home</a></li>
-            <li><a href="/movies/" class="hover:text-amber-400 transition-colors">Movie Collection</a></li>
-            <li><a href="/tv-shows/" class="hover:text-amber-400 transition-colors">TV Series Hub</a></li>
-            <li><a href="/blog/" class="hover:text-amber-400 transition-colors">Blog &amp; Lists</a></li>
-            <li><a href="/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Chart</a></li>
-            <li><a href="/app" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span class="text-amber-400 font-bold">CineHD App</span></a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Popular Genres -->
-        <div>
-          <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Popular Genres</h4>
-          <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/movies?genre=28" class="hover:text-amber-400 transition-colors">Action &amp; Adventure</a></li>
-            <li><a href="/movies?genre=878" class="hover:text-amber-400 transition-colors">Sci-Fi &amp; Fantasy</a></li>
-            <li><a href="/movies?genre=35" class="hover:text-amber-400 transition-colors">Comedy &amp; Satire</a></li>
-            <li><a href="/movies?genre=27" class="hover:text-amber-400 transition-colors">Horror &amp; Thriller</a></li>
-            <li><a href="/movies?genre=16" class="hover:text-amber-400 transition-colors">Anime &amp; Animation</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Legal & Policies -->
-        <div>
-          <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Legal &amp; Policy</h4>
-          <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/about" class="hover:text-amber-400 transition-colors">About Us</a></li>
-            <li><a href="/contact" class="hover:text-amber-400 transition-colors">Contact Us</a></li>
-            <li><a href="/dmca" class="hover:text-amber-400 transition-colors">DMCA Policy</a></li>
-            <li><a href="/privacy" class="hover:text-amber-400 transition-colors">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-amber-400 transition-colors">Terms of Service</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <p>&copy; 2026 CineHD. All rights reserved. CineHD does not store media files on its servers.</p>
-        <p class="text-[11px]">Curated Cinema • Reliable Multi-CDN Playback • True 4K Detail</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Home uses engine.js only — do not load config.js here (duplicate TMDB const breaks engine) -->
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (!form || form.getAttribute('data-search') !== 'true') return;
+      e.preventDefault();
+      window.location.href = '/home/';
+    }, true);
+  </script>
   <script src="/js/direct-link.js" defer></script>
 </body>
 </html>

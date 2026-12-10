@@ -12,7 +12,7 @@
   
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://cinehd.store/movies">
+  <link rel="canonical" href="https://cinehd.store/movie">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261126_gold">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=20261126_gold">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CineHD">
-  <meta property="og:url" content="https://cinehd.store/movies">
+  <meta property="og:url" content="https://cinehd.store/movie">
   <meta property="og:title" content="Free HD &amp; 4K Movie Collection — Stream Online | CineHD Store">
   <meta property="og:description" content="Stream thousands of blockbuster hits, indie gems, and classic movies in 1080p &amp; 4K free at cinehd.store.">
   <meta property="og:image" content="https://cinehd.store/og-image.jpg">
@@ -54,15 +54,15 @@
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://cinehd.store/movies#collection",
-        "url": "https://cinehd.store/movies",
+        "@id": "https://cinehd.store/movie#collection",
+        "url": "https://cinehd.store/movie",
         "name": "CineHD Movies - Watch Free HD Movies Online",
         "description": "Stream thousands of full-length movies online in 1080p and 4K for free.",
         "potentialAction": {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://cinehd.store/movies?search={search_term_string}"
+            "urlTemplate": "https://cinehd.store/movie?search={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }
@@ -71,7 +71,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cinehd.store/" },
-          { "@type": "ListItem", "position": 2, "name": "Movies", "item": "https://cinehd.store/movies" }
+          { "@type": "ListItem", "position": 2, "name": "Movies", "item": "https://cinehd.store/movie" }
         ]
       }
     ]
@@ -381,11 +381,11 @@
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Explore</h4>
           <ul class="space-y-2 text-xs text-slate-300">
             <li><a href="/" class="hover:text-amber-400 transition-colors">Home</a></li>
-            <li><a href="/movies" class="hover:text-amber-400 transition-colors">Movie Collection</a></li>
+            <li><a href="/movie" class="hover:text-amber-400 transition-colors">Movie Collection</a></li>
             <li><a href="/tv-shows" class="hover:text-amber-400 transition-colors">TV Series Hub</a></li>
 
             <li><a href="/blog/" class="hover:text-amber-400 transition-colors">Blog &amp; Lists</a></li>
-            <li><a href="/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Chart</a></li>
+            <li><a href="/home/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Chart</a></li>
             <li><a href="/app" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span class="text-amber-400 font-bold">CineHD App</span></a></li>
           </ul>
         </div>
@@ -394,11 +394,11 @@
         <div>
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Popular Genres</h4>
           <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/movies?genre=28" class="hover:text-amber-400 transition-colors">Action &amp; Adventure</a></li>
-            <li><a href="/movies?genre=878" class="hover:text-amber-400 transition-colors">Sci-Fi &amp; Fantasy</a></li>
-            <li><a href="/movies?genre=35" class="hover:text-amber-400 transition-colors">Comedy &amp; Satire</a></li>
-            <li><a href="/movies?genre=27" class="hover:text-amber-400 transition-colors">Horror &amp; Thriller</a></li>
-            <li><a href="/movies?genre=16" class="hover:text-amber-400 transition-colors">Anime &amp; Animation</a></li>
+            <li><a href="/movie?genre=28" class="hover:text-amber-400 transition-colors">Action &amp; Adventure</a></li>
+            <li><a href="/movie?genre=878" class="hover:text-amber-400 transition-colors">Sci-Fi &amp; Fantasy</a></li>
+            <li><a href="/movie?genre=35" class="hover:text-amber-400 transition-colors">Comedy &amp; Satire</a></li>
+            <li><a href="/movie?genre=27" class="hover:text-amber-400 transition-colors">Horror &amp; Thriller</a></li>
+            <li><a href="/movie?genre=16" class="hover:text-amber-400 transition-colors">Anime &amp; Animation</a></li>
           </ul>
         </div>
 

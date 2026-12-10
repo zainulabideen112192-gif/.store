@@ -1,8 +1,10 @@
-# SEO_INDEX_HOME_v1
-/home/ / 301
+/movie /movie/ 301
+/movies /movie/ 301
+/movies/ /movie/ 301
 
 /home /home/ 301
-/movies /movies/ 301
+/movie /movie/ 301
+/movies/ /movie/ 301
 /tv-shows /tv-shows/ 301
 /top-rated /top-rated/ 301
 /search /search/ 301

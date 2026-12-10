@@ -57,12 +57,12 @@
     if (clean === '/index.html') {
       clean = '/';
     } 
-    // Strip *.html -> clean URL (e.g. /movies.html -> /movies)
+    // Strip *.html -> clean URL (e.g. /movies.html -> /movie)
     else if (clean.endsWith('.html') && clean !== '/movie.html') {
       clean = clean.slice(0, -5);
     }
 
-    // Strip trailing slashes on non-root routes (e.g. /movies/ -> /movies)
+    // Strip trailing slashes on non-root routes (e.g. /movie/ -> /movie)
     if (clean.length > 1 && clean.endsWith('/')) {
       clean = clean.slice(0, -1);
     }
