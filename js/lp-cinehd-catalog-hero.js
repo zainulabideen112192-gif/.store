@@ -299,52 +299,14 @@
     });
   }
 
-  function ensureNavSearch() {
-    var preview = document.querySelector("[data-lp-chd-preview]");
-    if (!preview || document.querySelector(".watch32-landing")) return;
-    var nav =
-      document.querySelector("nav.site-header") ||
-      document.querySelector("header.site-header nav") ||
-      document.querySelector("header.site-header") ||
-      document.querySelector("header .header-inner") ||
-      document.querySelector(".navbar");
-    if (!nav) return;
-    if (
-      nav.querySelector(
-        'form[action*="search"], input[placeholder*="Search"], .nav-search, .site-nav-search'
-      )
-    ) {
-      return;
-    }
-    var row =
-      nav.querySelector(".flex.items-center.justify-between") ||
-      nav.querySelector(".header-inner") ||
-      nav.querySelector(".nav-inner") ||
-      nav;
-    var form = document.createElement("form");
-    form.className = "lp-chd-nav-search";
-    form.setAttribute("action", "/search/");
-    form.setAttribute("method", "get");
-    form.setAttribute("role", "search");
-    var inp = document.createElement("input");
-    inp.type = "search";
-    inp.name = "q";
-    inp.placeholder = "Search movies & TV...";
-    inp.setAttribute("aria-label", "Search movies and TV");
-    var btn = document.createElement("button");
-    btn.type = "submit";
-    btn.textContent = "Search";
-    form.appendChild(inp);
-    form.appendChild(btn);
-    row.appendChild(form);
-  }
-
   function initLandingChrome() {
     if (document.querySelector(".watch32-landing")) {
       return;
     }
     fixNavHomeLinks();
-    ensureNavSearch();
+    document.querySelectorAll(".lp-chd-nav-search").forEach(function (el) {
+      el.remove();
+    });
   }
 
   if (document.readyState === "loading") {

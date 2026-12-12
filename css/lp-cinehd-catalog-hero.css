@@ -1,7 +1,17 @@
 /* CineHD landing — homepage-style billboard + poster rail (guide page) */
 /* Avoid 100vw: it includes scrollbar width and causes horizontal page scroll */
+html:has([data-lp-chd-preview]) {
+  margin: 0;
+  padding: 0;
+  background: #080a0f;
+}
+
 body:has([data-lp-chd-preview]) {
+  margin: 0;
+  padding: 0;
+  background: #080a0f;
   overflow-x: clip;
+  min-height: 100%;
 }
 
 .lp-chd-preview {
@@ -297,6 +307,15 @@ body.splash .lp-trending-showcase {
 
 /* One billboard hero — hide legacy landing search / duplicate CTAs */
 html:has([data-lp-chd-preview]) header.page-hero,
+html:has([data-lp-chd-preview]) .hero-logo,
+html:has([data-lp-chd-preview]) .hero-external,
+html:has([data-lp-chd-preview]) .hero-lg,
+html:has([data-lp-chd-preview]) .hero-intro,
+html:has([data-lp-chd-preview]) .hero-banner,
+html:has([data-lp-chd-preview]) section.hero-details,
+html:has([data-lp-chd-preview]) section.hero-lg,
+html:has([data-lp-chd-preview]) .hero-details,
+html:has([data-lp-chd-preview]) .lp-chd-nav-search,
 html:has([data-lp-chd-preview]) section.hero.content-wrap,
 html:has([data-lp-chd-preview]) section.hero.hero--live,
 html:has([data-lp-chd-preview]) section.hero:not(.lp-chd-billboard):not(.lp-chd-rail-wrap),
@@ -329,45 +348,6 @@ html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#121212\] .max-w-2xl.mx-auto
 
 html:has([data-lp-chd-preview]) h2.lp-landing-brand-title {
   display: none !important;
-}
-
-/* Header search injected by lp-cinehd-catalog-hero.js */
-.lp-chd-nav-search {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  margin-left: auto;
-  max-width: 16rem;
-  flex: 1 1 auto;
-}
-
-.lp-chd-nav-search input[type="search"],
-.lp-chd-nav-search input[type="text"] {
-  flex: 1;
-  min-width: 0;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px 0 0 6px;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  font-size: 0.875rem;
-}
-
-.lp-chd-nav-search button {
-  padding: 0.45rem 0.75rem;
-  border: none;
-  border-radius: 0 6px 6px 0;
-  background: #f59e0b;
-  color: #111;
-  font-weight: 600;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-@media (max-width: 767px) {
-  .lp-chd-nav-search {
-    display: none;
-  }
 }
 
 /* Full-width hero when parent main is narrow (MoviesJoy, HydraHD, etc.) */
@@ -422,27 +402,6 @@ html:has([data-lp-chd-preview]) .visually-hidden {
   border: 0;
 }
 
-/* Branded landings keep their own article column */
-html:has([class$="-landing"]) [class$="-landing"] .page-main,
-html:has([class$="-landing"]) [class$="-landing"] .content-wrap,
-html:has([class$="-landing"]) [class$="-landing"] .landing-article,
-html:has([class$="-landing"]) [class$="-landing"] .article.content-wrap {
-  max-width: none !important;
-  width: auto !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: unset !important;
-  padding-right: unset !important;
-  text-align: left !important;
-}
-
-html:has([class$="-landing"]) [class$="-landing"] .article h2,
-html:has([class$="-landing"]) [class$="-landing"] .article h3,
-html:has([class$="-landing"]) [class$="-landing"] .article p,
-html:has([class$="-landing"]) [class$="-landing"] .article a {
-  color: revert !important;
-}
-
 html:has(.watch32-landing) h1.lp-landing-brand-title {
   display: block !important;
   width: min(100% - 2rem, 72rem) !important;
@@ -457,35 +416,6 @@ html:has(.onemovies-landing) .lp-landing-seo-title {
   max-width: none !important;
   margin: 0 0 1rem !important;
   padding: 0 !important;
-}
-
-/* Blog-style guide column (landing-style + page-wrap sites) */
-html:has([data-lp-chd-preview]) .main-content,
-html:has([data-lp-chd-preview]) .content-container,
-html:has([data-lp-chd-preview]) .page-wrap .content-container {
-  width: min(100% - 2rem, var(--max-w, 72rem));
-  max-width: var(--max-w, 72rem);
-  margin-inline: auto;
-  box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) .content-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  html:has([data-lp-chd-preview]) .content-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-html:has([data-lp-chd-preview]) .landing-article,
-html:has([data-lp-chd-preview]) .article-body {
-  max-width: none;
-  line-height: 1.65;
 }
 
 body.splash .lp-chd-preview {
