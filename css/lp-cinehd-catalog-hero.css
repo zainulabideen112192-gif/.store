@@ -423,3 +423,76 @@ body.splash .lp-chd-preview {
   max-width: none;
   margin: 0;
 }
+
+/* Guide title below catalog hero — CineHD lp-band-h scale (not site h1 defaults) */
+html:has([data-lp-chd-preview]) h1.lp-landing-seo-title,
+html:has([data-lp-chd-preview]) h1.lp-landing-brand-title {
+  display: block;
+  box-sizing: border-box;
+  max-width: min(100% - 2.5rem, 44rem);
+  margin: 1.35rem auto 0.65rem !important;
+  padding: 0 1.25rem;
+  font-size: clamp(1.25rem, 3.2vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em;
+  text-transform: none !important;
+  text-align: left;
+}
+
+html:has([data-lp-chd-preview]) h1.lp-landing-seo-title .lp-g,
+html:has([data-lp-chd-preview]) h1.lp-landing-brand-title .lp-g {
+  color: #fbbf24;
+}
+
+html:has([data-lp-chd-preview]) .lp-landing-deck {
+  box-sizing: border-box;
+  max-width: min(100% - 2.5rem, 44rem);
+  margin: 0 auto 1.35rem;
+  padding: 0 1.25rem;
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  line-height: 1.65;
+}
+
+html:has([data-lp-chd-preview]) .lp-landing-guide-band {
+  padding: 0.15rem 0 0.85rem;
+  position: relative;
+  z-index: 2;
+}
+
+html:has([data-lp-chd-preview]) main.site-content > h1.lp-landing-seo-title,
+html:has([data-lp-chd-preview]) .lp-landing-guide-band h1.lp-landing-seo-title {
+  color: #fff !important;
+}
+
+html:has([data-lp-chd-preview]) main.site-content > .lp-landing-deck,
+html:has([data-lp-chd-preview]) .lp-landing-guide-band .lp-landing-deck {
+  color: rgba(203, 213, 225, 0.92);
+}
+
+/* Movies2Watch-style light guide column */
+html:has([data-lp-chd-preview]) #xmain-wrapper,
+html:has([data-lp-chd-preview]) .mw-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+html:has([data-lp-chd-preview]) .mw-bottom .mw-body h1.lp-landing-seo-title,
+html:has([data-lp-chd-preview]) .mw-bottom .mw-body h1.lp-landing-brand-title {
+  max-width: 100%;
+  margin: 0 0 0.75rem !important;
+  padding: 0;
+  color: #111 !important;
+}
+
+html:has([data-lp-chd-preview]) .mw-bottom .lp-landing-deck {
+  max-width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  color: #333;
+}
+
+html:has([data-lp-chd-preview]) #xmain-wrapper > .mw-buttons:empty,
+html:has([data-lp-chd-preview]) #xmain-wrapper > a.btn.btn-lg {
+  display: none !important;
+}
