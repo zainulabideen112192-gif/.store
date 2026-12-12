@@ -1,0 +1,296 @@
+/* CineHD landing — homepage-style billboard + poster rail (guide page) */
+/* Avoid 100vw: it includes scrollbar width and causes horizontal page scroll */
+body:has([data-lp-chd-preview]) {
+  overflow-x: clip;
+}
+
+.lp-chd-preview {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  left: auto;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 1.25rem;
+  background: #080a0f;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.lp-chd-billboard {
+  position: relative;
+  width: 100%;
+  min-height: 58vh;
+  max-height: 92vh;
+  overflow: hidden;
+  background: #080a0f;
+}
+
+@media (min-width: 768px) {
+  .lp-chd-billboard {
+    min-height: 72vh;
+  }
+}
+
+.lp-chd-billboard-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: brightness(0.88);
+  transition: opacity 0.6s ease;
+}
+
+.lp-chd-billboard-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 15, 0.96) 0%,
+    rgba(8, 10, 15, 0.78) 38%,
+    rgba(8, 10, 15, 0.35) 62%,
+    transparent 85%
+  );
+  pointer-events: none;
+}
+
+.lp-chd-billboard-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, #080a0f);
+  pointer-events: none;
+}
+
+.lp-chd-billboard-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  min-height: 58vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .lp-chd-billboard-inner {
+    padding: 0 2rem 3.25rem;
+    min-height: 72vh;
+  }
+}
+
+.lp-chd-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.lp-chd-badge-trend {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  color: #0f172a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lp-chd-badge-type {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lp-chd-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.45rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.08;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+  max-width: 18ch;
+}
+
+.lp-chd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.lp-chd-meta span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lp-chd-meta .lp-chd-rating {
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.lp-chd-desc {
+  margin: 0 0 1rem;
+  max-width: 38rem;
+  font-size: clamp(0.82rem, 2vw, 1rem);
+  line-height: 1.55;
+  color: rgba(203, 213, 225, 0.95);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lp-chd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.lp-chd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.lp-chd-btn:active {
+  transform: scale(0.97);
+}
+
+.lp-chd-btn-primary {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  color: #0f172a;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.45);
+}
+
+.lp-chd-btn-ghost {
+  background: rgba(19, 24, 34, 0.85);
+  color: #fff;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.lp-chd-rail-wrap {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 1.5rem;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.lp-chd-rail-h {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lp-chd-rail-h::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #fbbf24;
+}
+
+.lp-chd-rail {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.25rem 2px 0.75rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lp-chd-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-chd-poster {
+  flex: 0 0 auto;
+  width: calc((100% - 2 * 0.85rem) / 3.2);
+  min-width: 6.5rem;
+  max-width: 8.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (min-width: 640px) {
+  .lp-chd-poster {
+    width: calc((100% - 4 * 0.85rem) / 5.2);
+    max-width: 10rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .lp-chd-poster {
+    width: calc((100% - 5 * 0.85rem) / 6.2);
+  }
+}
+
+.lp-chd-poster-card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  background: #131822;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.lp-chd-poster:hover .lp-chd-poster-card {
+  transform: scale(1.04) translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.lp-chd-poster-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-chd-poster-title {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hide old marquee on splash */
+body.splash .lp-trending-showcase {
+  display: none !important;
+}

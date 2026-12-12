@@ -59,6 +59,13 @@ body.splash .lp-deck {
   margin-bottom: 0.5rem;
 }
 
+body.splash .lp-hero {
+  padding-bottom: 0 !important;
+}
+body.splash .lp-hero-grid {
+  padding-top: 1rem !important;
+}
+
 .lp-hero-cta {
   width: 100%;
   display: flex;
@@ -138,6 +145,14 @@ body.splash .lp-feat p {
 body.splash .lp-band-h {
   text-align: center;
   margin-bottom: 1.5rem;
+}
+body.splash .lp-deck--band {
+  text-align: center;
+  margin: -0.25rem auto 1.75rem;
+  max-width: 40rem;
+}
+body.splash h1.lp-h1.lp-band-h {
+  margin-bottom: 0.85rem;
 }
 body.splash .mx-cards > div {
   background: rgba(255, 255, 255, 0.03);
