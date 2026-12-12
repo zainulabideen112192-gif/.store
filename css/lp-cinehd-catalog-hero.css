@@ -294,3 +294,152 @@ body:has([data-lp-chd-preview]) {
 body.splash .lp-trending-showcase {
   display: none !important;
 }
+
+/* One billboard hero — hide legacy landing search / duplicate CTAs */
+html:has([data-lp-chd-preview]) header.page-hero,
+html:has([data-lp-chd-preview]) section.hero.content-wrap,
+html:has([data-lp-chd-preview]) section.hero.hero--live,
+html:has([data-lp-chd-preview]) section.hero:not(.lp-chd-billboard):not(.lp-chd-rail-wrap),
+html:has([data-lp-chd-preview]) .mw-top,
+html:has([data-lp-chd-preview]) .lp-cards {
+  display: none !important;
+}
+
+/* Full-width hero when parent main is narrow (MoviesJoy, HydraHD, etc.) */
+html:has([data-lp-chd-preview]) main.page,
+html:has([data-lp-chd-preview]) .page,
+html:has([data-lp-chd-preview]) main.page-main {
+  max-width: none !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html:has([data-lp-chd-preview]) .lp-chd-preview {
+  width: 100%;
+  max-width: none;
+}
+
+html:has([data-lp-chd-preview]) .goojara-landing > main,
+html:has([data-lp-chd-preview]) .watch32-landing > main {
+  max-width: none;
+  width: 100%;
+}
+
+/* Guide / article column below hero */
+html:has([data-lp-chd-preview]) .content,
+html:has([data-lp-chd-preview]) .landing-article,
+html:has([data-lp-chd-preview]) .article.content-wrap,
+html:has([data-lp-chd-preview]) .page-main .article,
+html:has([data-lp-chd-preview]) .page-wrap .content-container,
+html:has([data-lp-chd-preview]) #xmain-wrapper .container,
+html:has([data-lp-chd-preview]) .mx-narrow {
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) .content,
+html:has([data-lp-chd-preview]) .landing-article,
+html:has([data-lp-chd-preview]) .article,
+html:has([data-lp-chd-preview]) .page-main,
+html:has([data-lp-chd-preview]) .landing-section,
+html:has([data-lp-chd-preview]) .lp-band.lp-text,
+html:has([data-lp-chd-preview]) .mx-info {
+  color: rgba(226, 232, 240, 0.94) !important;
+}
+
+html:has([data-lp-chd-preview]) .content h2,
+html:has([data-lp-chd-preview]) .landing-article h2,
+html:has([data-lp-chd-preview]) .article h2,
+html:has([data-lp-chd-preview]) .landing-section h2,
+html:has([data-lp-chd-preview]) .mx-info h2 {
+  color: #ffffff !important;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.75rem 0 0.85rem;
+}
+
+html:has([data-lp-chd-preview]) .content h3,
+html:has([data-lp-chd-preview]) .landing-article h3,
+html:has([data-lp-chd-preview]) .article h3,
+html:has([data-lp-chd-preview]) .landing-section h3,
+html:has([data-lp-chd-preview]) .mx-info h3 {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  margin: 1.25rem 0 0.65rem;
+}
+
+html:has([data-lp-chd-preview]) .content p,
+html:has([data-lp-chd-preview]) .landing-article p,
+html:has([data-lp-chd-preview]) .article p,
+html:has([data-lp-chd-preview]) .mx-info p,
+html:has([data-lp-chd-preview]) .lp-deck {
+  color: rgba(203, 213, 225, 0.95) !important;
+  line-height: 1.65;
+}
+
+html:has([data-lp-chd-preview]) .content a,
+html:has([data-lp-chd-preview]) .landing-article a,
+html:has([data-lp-chd-preview]) .article a {
+  color: #fbbf24;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Light article zones (some clones) */
+html:has([data-lp-chd-preview]) .content[style*="background: #fff"],
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] {
+  color: #1e293b !important;
+}
+
+html:has([data-lp-chd-preview]) .lp-landing-brand-title,
+html:has([data-lp-chd-preview]) .lp-landing-seo-title {
+  display: block;
+  max-width: 52rem;
+  margin: 1.5rem auto 0.75rem;
+  padding: 0 1.25rem;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff !important;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] .lp-landing-seo-title,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] .lp-landing-seo-title.text-gray-900 {
+  color: #111827 !important;
+  max-width: 56rem;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h1,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h2,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h3,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] p,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] li {
+  color: revert-layer;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] [class*="text-gray"] {
+  color: revert-layer;
+}
+
+body.splash .lp-landing-brand-title {
+  display: none !important;
+}
+
+html:has([data-lp-chd-preview]) .sr-only,
+html:has([data-lp-chd-preview]) .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
