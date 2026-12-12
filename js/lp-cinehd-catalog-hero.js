@@ -301,7 +301,7 @@
 
   function ensureNavSearch() {
     var preview = document.querySelector("[data-lp-chd-preview]");
-    if (!preview) return;
+    if (!preview || document.querySelector(".watch32-landing")) return;
     var nav =
       document.querySelector("nav.site-header") ||
       document.querySelector("header.site-header nav") ||
@@ -339,37 +339,12 @@
     row.appendChild(form);
   }
 
-  function wrapGuideZone() {
-    var preview = document.querySelector("[data-lp-chd-preview]");
-    if (!preview || document.querySelector(".lp-chd-guide-zone")) return;
-    var wrap = document.createElement("div");
-    wrap.className = "lp-chd-guide-zone";
-    var el = preview.nextElementSibling;
-    var any = false;
-    while (el) {
-      var tag = (el.tagName || "").toUpperCase();
-      if (
-        tag === "FOOTER" ||
-        tag === "SCRIPT" ||
-        (el.classList &&
-          (el.classList.contains("site-footer") ||
-            el.classList.contains("footer") ||
-            el.classList.contains("site-footer")))
-      ) {
-        break;
-      }
-      var next = el.nextElementSibling;
-      wrap.appendChild(el);
-      el = next;
-      any = true;
-    }
-    if (any) preview.insertAdjacentElement("afterend", wrap);
-  }
-
   function initLandingChrome() {
+    if (document.querySelector(".watch32-landing")) {
+      return;
+    }
     fixNavHomeLinks();
     ensureNavSearch();
-    wrapGuideZone();
   }
 
   if (document.readyState === "loading") {

@@ -391,23 +391,9 @@ html:has([data-lp-chd-preview]) .watch32-landing > main {
   width: 100%;
 }
 
-/* Guide body — centered column below full-width hero */
+/* Guide layout lives in each site’s landing CSS — hero only here */
 html:has([data-lp-chd-preview]) body {
   overflow-x: clip;
-}
-
-html:has([data-lp-chd-preview]) .lp-chd-guide-zone {
-  width: 100%;
-  max-width: 72rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 1.25rem 2.5rem;
-  box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) .min-h-screen {
-  width: 100%;
-  min-height: 0;
 }
 
 html:has([data-lp-chd-preview]) .min-h-screen > .max-w-4xl,
@@ -418,163 +404,6 @@ html:has([data-lp-chd-preview]) .min-h-screen .max-w-4xl.mx-auto {
   margin-right: auto !important;
   padding: 1.75rem 1.25rem 2.5rem !important;
   box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) main.main-content,
-html:has([data-lp-chd-preview]) .page-wrap,
-html:has([data-lp-chd-preview]) .content-container {
-  width: 100%;
-  max-width: 72rem;
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) .content-grid {
-  width: 100%;
-  max-width: 56rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Guide / article column below hero */
-html:has([data-lp-chd-preview]) .content,
-html:has([data-lp-chd-preview]) .landing-article,
-html:has([data-lp-chd-preview]) .landing-article.max-w-none,
-html:has([data-lp-chd-preview]) .article.content-wrap,
-html:has([data-lp-chd-preview]) .page-main .article,
-html:has([data-lp-chd-preview]) .article-body,
-html:has([data-lp-chd-preview]) .page-wrap .content-container,
-html:has([data-lp-chd-preview]) #xmain-wrapper .container,
-html:has([data-lp-chd-preview]) .mx-narrow {
-  max-width: 56rem;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 0;
-  padding-right: 0;
-  box-sizing: border-box;
-  text-align: left;
-}
-
-html:has([data-lp-chd-preview]) section.page-main {
-  max-width: 72rem;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 1rem 1.25rem 2.5rem;
-  box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) section.page-main > .article.content-wrap {
-  max-width: 56rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-html:has([data-lp-chd-preview]) main.page > .content {
-  max-width: 56rem;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 1.25rem 1.25rem 2.5rem;
-  box-sizing: border-box;
-  text-align: left;
-}
-
-html:has([data-lp-chd-preview]) .content,
-html:has([data-lp-chd-preview]) .landing-article,
-html:has([data-lp-chd-preview]) .article,
-html:has([data-lp-chd-preview]) .page-main,
-html:has([data-lp-chd-preview]) .landing-section,
-html:has([data-lp-chd-preview]) .lp-band.lp-text,
-html:has([data-lp-chd-preview]) .mx-info {
-  color: rgba(226, 232, 240, 0.94) !important;
-}
-
-html:has([data-lp-chd-preview]) .content h2,
-html:has([data-lp-chd-preview]) .landing-article h2,
-html:has([data-lp-chd-preview]) .article h2,
-html:has([data-lp-chd-preview]) .landing-section h2,
-html:has([data-lp-chd-preview]) .mx-info h2 {
-  color: #ffffff !important;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 1.75rem 0 0.85rem;
-}
-
-html:has([data-lp-chd-preview]) .content h3,
-html:has([data-lp-chd-preview]) .landing-article h3,
-html:has([data-lp-chd-preview]) .article h3,
-html:has([data-lp-chd-preview]) .landing-section h3,
-html:has([data-lp-chd-preview]) .mx-info h3 {
-  color: rgba(255, 255, 255, 0.96) !important;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 600;
-  margin: 1.25rem 0 0.65rem;
-}
-
-html:has([data-lp-chd-preview]) .content p,
-html:has([data-lp-chd-preview]) .landing-article p,
-html:has([data-lp-chd-preview]) .article p,
-html:has([data-lp-chd-preview]) .mx-info p,
-html:has([data-lp-chd-preview]) .lp-deck {
-  color: rgba(203, 213, 225, 0.95) !important;
-  line-height: 1.65;
-}
-
-html:has([data-lp-chd-preview]) .content a,
-html:has([data-lp-chd-preview]) .landing-article a,
-html:has([data-lp-chd-preview]) .article a {
-  color: #fbbf24;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Light article zones (some clones) */
-html:has([data-lp-chd-preview]) .content[style*="background: #fff"],
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] {
-  color: #1e293b !important;
-}
-
-html:has([data-lp-chd-preview]) .lp-landing-brand-title,
-html:has([data-lp-chd-preview]) .lp-landing-seo-title {
-  display: block;
-  max-width: 56rem;
-  width: 100%;
-  margin: 1.25rem auto 0.75rem;
-  padding: 0 1.25rem;
-  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
-  font-weight: 800;
-  line-height: 1.2;
-  color: #fff !important;
-  text-align: left;
-  box-sizing: border-box;
-}
-
-html:has([data-lp-chd-preview]) .lp-chd-guide-zone > .lp-landing-seo-title:first-child,
-html:has([data-lp-chd-preview]) .lp-chd-preview + .lp-landing-seo-title {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] .lp-landing-seo-title,
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] .lp-landing-seo-title.text-gray-900 {
-  color: #111827 !important;
-  max-width: 56rem;
-}
-
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h1,
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h2,
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] h3,
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] p,
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] li {
-  color: revert-layer;
-}
-
-html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] [class*="text-gray"] {
-  color: revert-layer;
 }
 
 body.splash .lp-landing-brand-title {
@@ -591,4 +420,76 @@ html:has([data-lp-chd-preview]) .visually-hidden {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+/* Branded landings keep their own article column */
+html:has([class$="-landing"]) [class$="-landing"] .page-main,
+html:has([class$="-landing"]) [class$="-landing"] .content-wrap,
+html:has([class$="-landing"]) [class$="-landing"] .landing-article,
+html:has([class$="-landing"]) [class$="-landing"] .article.content-wrap {
+  max-width: none !important;
+  width: auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: unset !important;
+  padding-right: unset !important;
+  text-align: left !important;
+}
+
+html:has([class$="-landing"]) [class$="-landing"] .article h2,
+html:has([class$="-landing"]) [class$="-landing"] .article h3,
+html:has([class$="-landing"]) [class$="-landing"] .article p,
+html:has([class$="-landing"]) [class$="-landing"] .article a {
+  color: revert !important;
+}
+
+html:has(.watch32-landing) h1.lp-landing-brand-title {
+  display: block !important;
+  width: min(100% - 2rem, 72rem) !important;
+  max-width: 72rem !important;
+  margin: 1rem auto 0.75rem !important;
+  padding: 0 1rem !important;
+  text-align: left !important;
+}
+
+html:has(.onemovies-landing) .lp-landing-seo-title {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 0 1rem !important;
+  padding: 0 !important;
+}
+
+/* Blog-style guide column (landing-style + page-wrap sites) */
+html:has([data-lp-chd-preview]) .main-content,
+html:has([data-lp-chd-preview]) .content-container,
+html:has([data-lp-chd-preview]) .page-wrap .content-container {
+  width: min(100% - 2rem, var(--max-w, 72rem));
+  max-width: var(--max-w, 72rem);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) .content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  html:has([data-lp-chd-preview]) .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html:has([data-lp-chd-preview]) .landing-article,
+html:has([data-lp-chd-preview]) .article-body {
+  max-width: none;
+  line-height: 1.65;
+}
+
+body.splash .lp-chd-preview {
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }

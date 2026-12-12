@@ -106,3 +106,6 @@ main,.landing-content{width:100%;max-width:100%;margin:0 auto}
   .footer-banner{flex-direction:column;text-align:center}
   .section-inner{padding:24px 18px}
 }
+/* catalog hero on / */
+.lp-chd-preview { width: 100%; max-width: none; margin: 0; }
+.main-content { width: 100%; max-width: var(--max-w, 1280px); margin-inline: auto; }

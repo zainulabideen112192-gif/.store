@@ -429,3 +429,17 @@ body.splash .lp-hero > .container.lp-hero-grid {
     padding-right: 12px;
   }
 }
+/* Landing uses same universal header as /home/ */
+body.splash #universal-header { position: relative; z-index: 50; }
+body.splash #xheader { display: none !important; }
+body.splash .lp-chd-preview { margin-top: 0; }
+body.splash #xmain-wrapper .mx-main,
+body.splash #xmain-wrapper .mx-narrow {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+body.splash #xmain-wrapper .container {
+  max-width: 72rem;
+  margin-inline: auto;
+}
