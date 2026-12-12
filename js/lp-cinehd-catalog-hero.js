@@ -278,4 +278,103 @@
   }
 
   document.querySelectorAll("[data-lp-chd-preview]").forEach(mount);
+
+  function navHomeLabel(el) {
+    return (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
+  }
+
+  function fixNavHomeLinks() {
+    if (!document.querySelector("[data-lp-chd-preview]")) return;
+    document.querySelectorAll("nav a, header a, .main-nav a, .nav-links a").forEach(function (a) {
+      if (a.querySelector("img")) return;
+      var label = (a.textContent || "").replace(/\s+/g, " ").trim();
+      var lab = label.toUpperCase();
+      var isHome =
+        lab === "HOME" || lab === "HOME PAGE" || label === "Home";
+      if (!isHome) return;
+      var h = a.getAttribute("href") || "";
+      if (h === "/" || h === "" || h === "#" || h === "#top") {
+        a.setAttribute("href", "/home/");
+      }
+    });
+  }
+
+  function ensureNavSearch() {
+    var preview = document.querySelector("[data-lp-chd-preview]");
+    if (!preview) return;
+    var nav =
+      document.querySelector("nav.site-header") ||
+      document.querySelector("header.site-header nav") ||
+      document.querySelector("header.site-header") ||
+      document.querySelector("header .header-inner") ||
+      document.querySelector(".navbar");
+    if (!nav) return;
+    if (
+      nav.querySelector(
+        'form[action*="search"], input[placeholder*="Search"], .nav-search, .site-nav-search'
+      )
+    ) {
+      return;
+    }
+    var row =
+      nav.querySelector(".flex.items-center.justify-between") ||
+      nav.querySelector(".header-inner") ||
+      nav.querySelector(".nav-inner") ||
+      nav;
+    var form = document.createElement("form");
+    form.className = "lp-chd-nav-search";
+    form.setAttribute("action", "/search/");
+    form.setAttribute("method", "get");
+    form.setAttribute("role", "search");
+    var inp = document.createElement("input");
+    inp.type = "search";
+    inp.name = "q";
+    inp.placeholder = "Search movies & TV...";
+    inp.setAttribute("aria-label", "Search movies and TV");
+    var btn = document.createElement("button");
+    btn.type = "submit";
+    btn.textContent = "Search";
+    form.appendChild(inp);
+    form.appendChild(btn);
+    row.appendChild(form);
+  }
+
+  function wrapGuideZone() {
+    var preview = document.querySelector("[data-lp-chd-preview]");
+    if (!preview || document.querySelector(".lp-chd-guide-zone")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "lp-chd-guide-zone";
+    var el = preview.nextElementSibling;
+    var any = false;
+    while (el) {
+      var tag = (el.tagName || "").toUpperCase();
+      if (
+        tag === "FOOTER" ||
+        tag === "SCRIPT" ||
+        (el.classList &&
+          (el.classList.contains("site-footer") ||
+            el.classList.contains("footer") ||
+            el.classList.contains("site-footer")))
+      ) {
+        break;
+      }
+      var next = el.nextElementSibling;
+      wrap.appendChild(el);
+      el = next;
+      any = true;
+    }
+    if (any) preview.insertAdjacentElement("afterend", wrap);
+  }
+
+  function initLandingChrome() {
+    fixNavHomeLinks();
+    ensureNavSearch();
+    wrapGuideZone();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLandingChrome);
+  } else {
+    initLandingChrome();
+  }
 })();

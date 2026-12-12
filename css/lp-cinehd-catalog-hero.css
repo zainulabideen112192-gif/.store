@@ -300,9 +300,74 @@ html:has([data-lp-chd-preview]) header.page-hero,
 html:has([data-lp-chd-preview]) section.hero.content-wrap,
 html:has([data-lp-chd-preview]) section.hero.hero--live,
 html:has([data-lp-chd-preview]) section.hero:not(.lp-chd-billboard):not(.lp-chd-rail-wrap),
+html:has([data-lp-chd-preview]) section.landing-hero,
+html:has([data-lp-chd-preview]) .landing-search-form,
+html:has([data-lp-chd-preview]) nav.landing-quick-links,
+html:has([data-lp-chd-preview]) a.landing-cta-full,
+html:has([data-lp-chd-preview]) .min-h-screen .text-center.mb-16,
+html:has([data-lp-chd-preview]) .min-h-screen > form,
+html:has([data-lp-chd-preview]) .min-h-screen form.flex.max-w-2xl,
 html:has([data-lp-chd-preview]) .mw-top,
 html:has([data-lp-chd-preview]) .lp-cards {
   display: none !important;
+}
+
+/* Next.js landing duplicate band (SFlix etc.) — hide if cleanup missed */
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#121212\] > .max-w-4xl > .text-center.mb-16,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#121212\] > p.text-lg.text-gray-300,
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#222222\] > section.landing-hero {
+  display: none !important;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#121212\] a[href="/home"]:not(.lp-chd-btn) {
+  display: none !important;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#121212\] .max-w-2xl.mx-auto.mb-8:has(form) {
+  display: none !important;
+}
+
+html:has([data-lp-chd-preview]) h2.lp-landing-brand-title {
+  display: none !important;
+}
+
+/* Header search injected by lp-cinehd-catalog-hero.js */
+.lp-chd-nav-search {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+  max-width: 16rem;
+  flex: 1 1 auto;
+}
+
+.lp-chd-nav-search input[type="search"],
+.lp-chd-nav-search input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px 0 0 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.lp-chd-nav-search button {
+  padding: 0.45rem 0.75rem;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: #f59e0b;
+  color: #111;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .lp-chd-nav-search {
+    display: none;
+  }
 }
 
 /* Full-width hero when parent main is narrow (MoviesJoy, HydraHD, etc.) */
@@ -326,20 +391,95 @@ html:has([data-lp-chd-preview]) .watch32-landing > main {
   width: 100%;
 }
 
+/* Guide body — centered column below full-width hero */
+html:has([data-lp-chd-preview]) body {
+  overflow-x: clip;
+}
+
+html:has([data-lp-chd-preview]) .lp-chd-guide-zone {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1.25rem 2.5rem;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen {
+  width: 100%;
+  min-height: 0;
+}
+
+html:has([data-lp-chd-preview]) .min-h-screen > .max-w-4xl,
+html:has([data-lp-chd-preview]) .min-h-screen .max-w-4xl.mx-auto {
+  max-width: 56rem !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 1.75rem 1.25rem 2.5rem !important;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) main.main-content,
+html:has([data-lp-chd-preview]) .page-wrap,
+html:has([data-lp-chd-preview]) .content-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) .content-grid {
+  width: 100%;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Guide / article column below hero */
 html:has([data-lp-chd-preview]) .content,
 html:has([data-lp-chd-preview]) .landing-article,
+html:has([data-lp-chd-preview]) .landing-article.max-w-none,
 html:has([data-lp-chd-preview]) .article.content-wrap,
 html:has([data-lp-chd-preview]) .page-main .article,
+html:has([data-lp-chd-preview]) .article-body,
 html:has([data-lp-chd-preview]) .page-wrap .content-container,
 html:has([data-lp-chd-preview]) #xmain-wrapper .container,
 html:has([data-lp-chd-preview]) .mx-narrow {
-  max-width: 52rem;
+  max-width: 56rem;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 0;
+  padding-right: 0;
   box-sizing: border-box;
+  text-align: left;
+}
+
+html:has([data-lp-chd-preview]) section.page-main {
+  max-width: 72rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem 1.25rem 2.5rem;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) section.page-main > .article.content-wrap {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html:has([data-lp-chd-preview]) main.page > .content {
+  max-width: 56rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+  box-sizing: border-box;
+  text-align: left;
 }
 
 html:has([data-lp-chd-preview]) .content,
@@ -401,13 +541,22 @@ html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] {
 html:has([data-lp-chd-preview]) .lp-landing-brand-title,
 html:has([data-lp-chd-preview]) .lp-landing-seo-title {
   display: block;
-  max-width: 52rem;
-  margin: 1.5rem auto 0.75rem;
+  max-width: 56rem;
+  width: 100%;
+  margin: 1.25rem auto 0.75rem;
   padding: 0 1.25rem;
   font-size: clamp(1.25rem, 2.8vw, 1.65rem);
   font-weight: 800;
   line-height: 1.2;
   color: #fff !important;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+html:has([data-lp-chd-preview]) .lp-chd-guide-zone > .lp-landing-seo-title:first-child,
+html:has([data-lp-chd-preview]) .lp-chd-preview + .lp-landing-seo-title {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 html:has([data-lp-chd-preview]) .min-h-screen.bg-\[\#f2f2f2\] .lp-landing-seo-title,
