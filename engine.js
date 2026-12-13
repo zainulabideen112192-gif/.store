@@ -34,6 +34,7 @@ function getMediaUrl(item) {
   const isTV = item.mediaType === 'tv' || item.category === 'Series';
   const slug = slugify(item.title);
   return isTV ? `/tv/${item.id}/${slug}` : `/movie/${item.id}/${slug}`;
+}/${slug}` : `/movie/${item.id}/${slug}`;
 }
 
 // Curated Fallback Database (100% Uptime Guarantee)
