@@ -2,9 +2,15 @@
 // Single-source navigation across all CineHD pages (Cinema Architecture)
 
 (function () {
+  // Homepage uses direct-link.js only (same as other catalog sites). Adcash here would stack a second pop.
+  var pathNow = (window.location.pathname || "/").toLowerCase();
+  var catalogHome = pathNow === "/" || pathNow === "/index.html" || pathNow === "/home" || pathNow === "/home/" || pathNow === "/home/index.html"
+    || (document.body && document.body.getAttribute("data-page") === "home");
+
   // Universal 15-Second Frequency-Capped Popunder Guard (Adcash zone 12340902, 3s delay)
   try {
     (function() {
+      if (catalogHome) return;
       if (window.__CINEHD_POP_INIT__) return;
       window.__CINEHD_POP_INIT__ = true;
 
@@ -66,7 +72,7 @@
   } catch(e) {}
 
   const currentPath = window.location.pathname.toLowerCase();
-  const isMovies = currentPath.includes('/movies') || currentPath.includes('/movie/');
+  const isMovies = currentPath === '/movie' || currentPath.startsWith('/movie/') || currentPath.includes('/movies');
   const isTV = currentPath.includes('/tv-shows') || currentPath.includes('/tv/');
   const isApp = currentPath.includes('/app') || currentPath.includes('/apk');
   const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
@@ -94,7 +100,7 @@
       <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-1 lg:gap-2">
         <a href="/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isHome ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Home</a>
-        <a href="/movies" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isMovies ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Movies</a>
+        <a href="/movie/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isMovies ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Movies</a>
         <a href="/tv-shows" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isTV ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">TV Shows</a>
         <a href="/blog/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isBlog ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Blog</a>
         <a href="/#row-top10" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all">Top 10</a>
@@ -175,7 +181,7 @@
       <!-- Movies with Submenu Accordion -->
       <div>
         <div class="flex items-center justify-between rounded-xl ${isMovies ? 'bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
-          <a href="/movies" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 flex-grow">
+          <a href="/movie/" onclick="closeMobileDrawer()" class="flex items-center gap-3 px-3.5 py-2.5 flex-grow">
             <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
             <span>Movies</span>
           </a>
@@ -184,10 +190,10 @@
           </button>
         </div>
         <div id="movies-subnav" class="${isMovies ? '' : 'hidden'} pl-10 pr-3 py-1 space-y-1 text-xs text-slate-400">
-          <a href="/movies?sort=revenue.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎟️ Box Office Hits</a>
-          <a href="/movies?rating=8&sort=vote_average.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🏆 IMDb 8+ Masterpieces</a>
-          <a href="/movies?genre=28" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">⚡ Action &amp; Sci-Fi</a>
-          <a href="/movies?year=2026" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎬 In Theaters (2026)</a>
+          <a href="/movie/?sort=revenue.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎟️ Box Office Hits</a>
+          <a href="/movie/?rating=8&sort=vote_average.desc" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🏆 IMDb 8+ Masterpieces</a>
+          <a href="/movie/?genre=28" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">⚡ Action &amp; Sci-Fi</a>
+          <a href="/movie/?year=2026" onclick="closeMobileDrawer()" class="block py-2 hover:text-amber-400 transition-colors">🎬 In Theaters (2026)</a>
         </div>
       </div>
 
@@ -293,7 +299,7 @@
             } else if (isHome && window.openSearchModal) {
               window.openSearchModal(val);
             } else {
-              window.location.href = '/movies?search=' + encodeURIComponent(val);
+              window.location.href = '/movie/?search=' + encodeURIComponent(val);
             }
           }
         }
