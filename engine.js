@@ -1,13 +1,13 @@
 // CineHD 4K Ultra HD Streaming Engine
 // Core client engine for live TMDB content, 16:9 widescreen spotlight, Top 10, tabbed sliders, and sub-1.2s LCP
 
-const TMDB_API_KEY = '26eca294d39ba7d5045f8f78840603fc';
+const TMDB_API_KEY = (typeof window !== 'undefined' && window.__CINEHD_TMDB_KEY) || 'b31d2e5f33b74ffa7b3b483ff353f760';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_POSTER_URL = 'https://image.tmdb.org/t/p/w342';
 const TMDB_BACKDROP_URL = typeof window !== 'undefined' && window.innerWidth <= 768 
   ? 'https://image.tmdb.org/t/p/w780' 
   : 'https://image.tmdb.org/t/p/w1280';
-const CACHE_KEY = 'cinehd_live_cache_v3';
+const CACHE_KEY = 'cinehd_live_cache_v4';
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours smart cache
 
 // Global state
@@ -32,8 +32,8 @@ function slugify(text) {
 
 function getMediaUrl(item) {
   const isTV = item.mediaType === 'tv' || item.category === 'Series';
-  const type = isTV ? 'tv' : 'movie';
-  return `/details?id=${encodeURIComponent(item.id)}&type=${encodeURIComponent(type)}`;
+  const slug = slugify(item.title);
+  return isTV ? `/tv/${item.id}/${slug}` : `/movie/${item.id}/${slug}`;
 }
 
 // Curated Fallback Database (100% Uptime Guarantee)
@@ -536,22 +536,8 @@ async function initEngine() {
   }
 }
 
-function loadCachedOrFallback() {
-  try {
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Date.now() - parsed.timestamp < CACHE_TTL_MS && parsed.database && parsed.database.length >= 8) {
-        applyDataToUI(parsed);
-        return;
-      }
-    }
-  } catch (e) {
-    // Ignore localStorage parse errors
-  }
-
-  // Use curated fallback
-  const fallbackPack = {
+function getFallbackPack() {
+  return {
     trendingMovies: fallbackDatabase.filter(m => m.category === 'Movies'),
     trendingTV: fallbackDatabase.filter(m => m.category === 'Series'),
     spotlight4K: fallbackDatabase.slice(0, 8),
@@ -559,7 +545,47 @@ function loadCachedOrFallback() {
     latest: fallbackDatabase.slice(2, 10),
     database: fallbackDatabase
   };
-  applyDataToUI(fallbackPack);
+}
+
+function catalogPackIsRenderable(pack) {
+  if (!pack) return false;
+  const hasRows =
+    (pack.top10 && pack.top10.length >= 2) ||
+    (pack.trendingMovies && pack.trendingMovies.length >= 2) ||
+    (pack.spotlight4K && pack.spotlight4K.length >= 2);
+  return hasRows;
+}
+
+function mergeWithFallback(pack) {
+  const fb = getFallbackPack();
+  if (!pack) return fb;
+  const pick = (key) => (Array.isArray(pack[key]) && pack[key].length ? pack[key] : fb[key]);
+  return {
+    database: (Array.isArray(pack.database) && pack.database.length >= 8) ? pack.database : fb.database,
+    trendingMovies: pick('trendingMovies'),
+    trendingTV: pick('trendingTV'),
+    spotlight4K: pick('spotlight4K'),
+    top10: pick('top10'),
+    latest: pick('latest'),
+    timestamp: pack.timestamp
+  };
+}
+
+function loadCachedOrFallback() {
+  try {
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Date.now() - parsed.timestamp < CACHE_TTL_MS && catalogPackIsRenderable(parsed)) {
+        applyDataToUI(mergeWithFallback(parsed));
+        return;
+      }
+    }
+  } catch (e) {
+    // Ignore localStorage parse errors
+  }
+
+  applyDataToUI(getFallbackPack());
 }
 
 async function fetchTMDBLive() {
@@ -571,9 +597,10 @@ async function fetchTMDBLive() {
       fetch(`${TMDB_BASE_URL}/movie/top_rated?api_key=${TMDB_API_KEY}&without_keywords=${ADULT_EXCLUDE_KEYWORDS}`).then(r => r.json()).catch(() => null)
     ]);
 
-    if (!trendingRes || !trendingRes.results) return;
+    if (!trendingRes || !trendingRes.results || trendingRes.status_code) return;
 
     const trendingMovies = (trendingRes.results || []).map((m, i) => normalizeTMDBItem(m, 'movie', i)).filter(Boolean).slice(0, 15);
+    if (!trendingMovies.length) return;
     const latestMovies = (nowPlayingRes?.results || []).map((m, i) => normalizeTMDBItem(m, 'movie', i)).filter(Boolean).slice(0, 15);
     const trendingTV = (tvRes?.results || []).map((m, i) => normalizeTMDBItem(m, 'tv', i)).filter(Boolean).slice(0, 15);
     const spotlight4K = (topRatedRes?.results || trendingRes.results).map((m, i) => normalizeTMDBItem(m, 'movie', i)).filter(Boolean).slice(0, 10);
@@ -600,19 +627,20 @@ async function fetchTMDBLive() {
       localStorage.setItem(CACHE_KEY, JSON.stringify(dataPack));
     } catch (e) {}
 
-    applyDataToUI(dataPack);
+    applyDataToUI(mergeWithFallback(dataPack));
   } catch (err) {
     console.warn("Live TMDB fetch error, running on cache/fallback:", err);
   }
 }
 
 function applyDataToUI(data) {
-  activeMovieDatabase = data.database || fallbackDatabase;
-  liveTrendingMovies = data.trendingMovies || [];
-  liveTrendingTV = data.trendingTV || [];
-  liveSpotlight4K = data.spotlight4K || [];
-  liveTop10 = data.top10 || [];
-  liveLatest = data.latest || [];
+  const merged = mergeWithFallback(data);
+  activeMovieDatabase = merged.database;
+  liveTrendingMovies = merged.trendingMovies;
+  liveTrendingTV = merged.trendingTV;
+  liveSpotlight4K = merged.spotlight4K;
+  liveTop10 = merged.top10;
+  liveLatest = merged.latest;
 
   // Automatically update Hero Billboard with today's #1 Trending Title
   updateHeroBillboard(liveTop10[0] || liveTrendingMovies[0] || fallbackDatabase[0]);

@@ -139,7 +139,8 @@
     .hero-img-lcp { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   </style>
 
-  <!-- Non-blocking script loading & Content Filter Shield -->`n`n<script src="/engine.js" defer></script>
+  <script>window.__CINEHD_TMDB_KEY = 'b31d2e5f33b74ffa7b3b483ff353f760';</script>
+  <script src="/engine.js?v=20261214-catalogfix" defer></script>
 </head>
 <body class="bg-[#080a0f] text-white selection:bg-amber-500 selection:text-black min-h-screen flex flex-col antialiased">
 
@@ -258,7 +259,7 @@
     <script>
       (function() {
         try {
-          var raw = localStorage.getItem('cinehd_live_cache_v3') || localStorage.getItem('cinehd_live_cache_v2');
+          var raw = localStorage.getItem('cinehd_live_cache_v4') || localStorage.getItem('cinehd_live_cache_v3');
           if (!raw) return;
           var cache = JSON.parse(raw);
           var hero = (cache.top10 && cache.top10[0]) || (cache.trendingMovies && cache.trendingMovies[0]);
