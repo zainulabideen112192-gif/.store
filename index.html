@@ -128,6 +128,8 @@
 
   <!-- High-Performance Theme Stylesheet -->
   <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/css/style.css?v=land-hybrid3">
+  <link rel="stylesheet" href="/css/redflix-pages.css?v=land-hybrid3">
 
   <!-- Inline Critical CSS for Instant Paint (Zero FOUT / Zero CLS) -->
   <style>
@@ -141,9 +143,8 @@
 
   <script src="/config.js"></script>
   <script>window.__CINEHD_TMDB_KEY = 'b31d2e5f33b74ffa7b3b483ff353f760';</script>
-  <script src="/engine.js?v=20261214-ownstack" defer></script>
 </head>
-<body class="bg-[#080a0f] text-white selection:bg-amber-500 selection:text-black min-h-screen flex flex-col antialiased">
+<body data-page="home" class="bg-[#080a0f] text-white selection:bg-amber-500 selection:text-black min-h-screen flex flex-col antialiased">
 
   <!-- Accessible Skip Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:p-3 focus:bg-amber-500 focus:text-black focus:font-bold focus:rounded">Skip to content</a>
@@ -191,328 +192,84 @@
 
   <main id="main-content" class="flex-grow">
 
-    <!-- ============================================================ -->
-    <!-- CINEMA-STYLE LCP HERO BILLBOARD (Static Single Featured Title) -->
-    <!-- ============================================================ -->
-    <section class="hero-billboard h-[65vh] sm:h-[84vh] lg:h-[94vh] w-full overflow-hidden relative" data-hero-synced="2026-12-13">
-      <!-- HERO IMAGE: Direct trending title populated with zero layout shift -->
-      <img 
-        id="hero-backdrop-img"
-        src="https://image.tmdb.org/t/p/w780/tXNt66khUBZcusc22INKCeGRr4l.jpg"
-        alt="Avengers: Doomsday"
-        class="hero-img-lcp absolute inset-0 filter brightness-[0.85] object-cover w-full h-full"
-        fetchpriority="high"
-        decoding="async"
-        width="1700"
-        height="950"
-      />
-
-      <!-- Gradient Vignettes: Left Darkness & Bottom Fade -->
-      <div class="hero-vignette absolute inset-0"></div>
-      <div class="hero-bottom-fade absolute inset-x-0 bottom-0 h-44 sm:h-64"></div>
-
-      <!-- Hero Content -->
-      <div class="relative z-10 h-full max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col justify-end pb-12 sm:pb-20 lg:pb-24">
-        <div class="max-w-3xl space-y-2.5 sm:space-y-4">
-          
-          <!-- Eyebrow Badges -->
-          <div class="flex items-center gap-2">
-            <span id="hero-badge-rank" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 font-black text-[10px] sm:text-xs uppercase tracking-wider shadow-[0_0_14px_rgba(245,158,11,0.5)]">#1 Trending Today</span>
-            <span id="hero-badge-type" class="text-[10px] sm:text-xs font-bold tracking-widest text-slate-300 uppercase">Feature Film</span>
+    <!-- OUR HERO (same as other movie sites — common.js featured hero) -->
+    <div class="header-wrapper cine-redflix-hero-wrap">
+      <section class="featured-hero" id="featuredHero" aria-label="Featured title">
+        <div class="featured-hero-bg" id="featuredBg" role="img" aria-hidden="true"></div>
+        <div class="featured-hero-overlay" aria-hidden="true"></div>
+        <div class="featured-hero-content">
+          <p class="featured-eyebrow">Trending now</p>
+          <h2 class="featured-title" id="featuredTitle">Loading...</h2>
+          <div class="featured-meta" id="featuredMeta"></div>
+          <p class="featured-overview" id="featuredOverview"></p>
+          <div class="featured-actions">
+            <button type="button" class="btn-primary" id="featuredWatch" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>Watch Now</span>
+            </button>
+            <a class="btn secondary" id="featuredDetails" href="/">More Info</a>
           </div>
-
-          <!-- Bold Dynamic Hero Title -->
-          <h2 id="hero-movie-title" class="text-2xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] uppercase drop-shadow-2xl">Avengers: Doomsday</h2>
-
-          <!-- Metadata Badges Row -->
-          <div class="flex items-center gap-1.5 sm:gap-2.5 text-xs font-semibold text-slate-300 flex-wrap">
-            <span id="hero-movie-imdb" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-400 font-bold flex items-center gap-1 text-[11px] sm:text-xs">&#9733; 8.0 TMDB</span>
-            <span id="hero-movie-year" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-white font-medium text-[11px] sm:text-xs">2026</span>
-            <span id="hero-movie-duration" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 font-medium text-[11px] sm:text-xs">2h 08m</span>
-            <span id="hero-movie-quality" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">4K Ultra HD</span>
-            <!-- Dynamic Genre Badges -->
-            <div id="hero-genre-pills" class="inline-flex items-center gap-1.5 sm:gap-2">
-              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 text-[10px] sm:text-[11px] font-medium">Action</span>
-              <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/10 text-slate-300 text-[10px] sm:text-[11px] font-medium">Comedy</span>
-            </div>
-          </div>
-
-          <!-- Hero Synopsis -->
-          <p id="hero-movie-desc" class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed line-clamp-2 sm:line-clamp-3 drop-shadow max-w-2xl font-normal">Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they&#039;ve ever encountered.</p>
-
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-            <button id="hero-play-btn" onclick="window.location.href='/movie/1003596/avengers-doomsday'" class="px-5 sm:px-8 py-2.5 sm:py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black rounded-full flex items-center gap-2 text-xs sm:text-sm transition-all transform active:scale-95 shadow-[0_0_25px_rgba(245,158,11,0.5)] cursor-pointer">
-              <svg class="w-4 h-4 fill-slate-950" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Play in 4K</span>
-            </button>
-            <button id="hero-explore-btn" onclick="window.location.href='/movie/1003596/avengers-doomsday'" class="px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-[#131822]/80 hover:bg-[#1a2230] text-white font-bold text-xs sm:text-sm border border-amber-500/25 hover:border-amber-400/60 backdrop-blur-md flex items-center gap-2 transition-all cursor-pointer">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>More Info</span>
-            </button>
-          </div>
-
+          <div class="featured-thumbs" id="featuredThumbs" aria-label="Featured picks"></div>
+        </div>
+      </section>
+    </div>
+    <!-- OUR CATALOG (common.js — same as other domains) -->
+    <div id="cine-own-catalog" class="cine-own-catalog-wrap">
+      <div class="home-sheet">
+        <section class="studios-row">
+          <div class="section-header"><h2 class="section-title">Studios &amp; Platforms</h2></div>
+          <div class="studios-track" id="studiosTrack"><p class="loading"><span class="spinner"></span></p></div>
+        </section>
+      </div>
+      <div class="home-rows">
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Trending Now</h2><a href="/movie/">See all</a></div>
+          <div class="movie-grid row-track" id="trendingGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Popular Movies</h2><a href="/movie/">See all</a></div>
+          <div class="movie-grid row-track" id="suggestionsGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Top Rated</h2><a href="/top-rated">See all</a></div>
+          <div class="movie-grid row-track" id="top10Grid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Latest Movies</h2><a href="/movie/">See all</a></div>
+          <div class="movie-grid row-track" id="latestMoviesGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Latest TV Shows</h2><a href="/tv-shows">See all</a></div>
+          <div class="movie-grid row-track" id="latestTVGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Coming Soon</h2></div>
+          <div class="movie-grid row-track" id="comingSoonGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Action</h2><a href="/genre/action">See all</a></div>
+          <div class="movie-grid row-track" id="genreActionGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Comedy</h2><a href="/genre/comedy">See all</a></div>
+          <div class="movie-grid row-track" id="genreComedyGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Horror</h2><a href="/genre/horror">See all</a></div>
+          <div class="movie-grid row-track" id="genreHorrorGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Romance</h2><a href="/genre/romance">See all</a></div>
+          <div class="movie-grid row-track" id="genreRomanceGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+        </div>
+        <div class="media-row">
+          <div class="section-header"><h2 class="section-title">Sci-Fi</h2><a href="/genre/sci-fi">See all</a></div>
+          <div class="movie-grid row-track" id="genreScifiGrid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- HERO INSTANT CACHE RENDER (CineHD 0ms First-Paint Engine) -->
-    <script>
-      (function() {
-        try {
-          var raw = localStorage.getItem('cinehd_live_cache_v4') || localStorage.getItem('cinehd_live_cache_v3');
-          if (!raw) return;
-          var cache = JSON.parse(raw);
-          var hero = (cache.top10 && cache.top10[0]) || (cache.trendingMovies && cache.trendingMovies[0]);
-          if (!hero) return;
 
-          var heroImg = document.querySelector('.hero-img-lcp');
-          var heroTitle = document.getElementById('hero-movie-title');
-          var heroDesc = document.getElementById('hero-movie-desc');
-          var heroImdb = document.getElementById('hero-movie-imdb');
-          var heroYear = document.getElementById('hero-movie-year');
-          var heroPlay = document.getElementById('hero-play-btn');
-          var heroExplore = document.getElementById('hero-explore-btn');
-
-          var slug = (hero.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          var type = hero.mediaType || (hero.category === 'Series' ? 'tv' : 'movie');
-          var url = '/' + type + '/' + hero.id + '/' + encodeURIComponent(slug);
-
-          if (heroImg && hero.backdrop) { 
-            heroImg.src = hero.backdrop; 
-            heroImg.alt = hero.title; 
-          }
-          if (heroTitle) heroTitle.textContent = hero.title;
-          if (heroDesc) heroDesc.textContent = hero.description || '';
-          if (heroImdb) heroImdb.innerHTML = '? ' + (hero.imdb || '8.5') + ' TMDB';
-          if (heroYear) heroYear.textContent = hero.year || '2026';
-          if (heroPlay) heroPlay.onclick = function() { window.location.href = url; };
-          if (heroExplore) heroExplore.onclick = function() { window.location.href = url; };
-        } catch(e) {}
-      })();
-    </script>
-
-    <!-- ============================================================ -->
-    <!-- QUICK MOOD & GENRE CAPSULE STRIP                             -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 -mt-4 sm:-mt-6 relative z-20">
-      <div class="capsule-strip py-2">
-        <a href="#row-widescreen-spotlight" class="capsule-pill active">
-          <span>✨</span>
-          <span>4K Spotlight</span>
-        </a>
-        <a href="#row-top10" class="capsule-pill">
-          <span>🔥</span>
-          <span>Top 10 Today</span>
-        </a>
-        <a href="/movie?genre=action" class="capsule-pill">
-          <span>⚔️</span>
-          <span>Action &amp; Adventure</span>
-        </a>
-        <a href="/movie?genre=scifi" class="capsule-pill">
-          <span>🚀</span>
-          <span>Sci-Fi Universe</span>
-        </a>
-        <a href="/movie?genre=horror" class="capsule-pill">
-          <span>💀</span>
-          <span>Horror &amp; Thriller</span>
-        </a>
-        <a href="/movie?genre=animation" class="capsule-pill">
-          <span>🍿</span>
-          <span>Anime &amp; Animation</span>
-        </a>
-        <a href="#section-series" class="capsule-pill">
-          <span>📺</span>
-          <span>Bingeable TV Series</span>
-        </a>
-        <a href="/movie?sort=rating" class="capsule-pill">
-          <span>★</span>
-          <span>IMDb 8.0+ Classics</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 1: 16:9 WIDESCREEN "4K ULTRA HD SPOTLIGHT"            -->
-    <!-- Inspired by Movie-Box & SVOD Premium Aesthetic              -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-widescreen">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>4K Ultra HD Spotlight</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-amber-400 to-amber-600 text-slate-950 uppercase tracking-wider ml-1">IMAX Enhanced</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Stream cinematic masterpieces in true 4K resolution with high-bitrate audio</p>
-        </div>
-        
-        <!-- Rail Nav Chevrons -->
-        <div class="hidden sm:flex items-center gap-2">
-          <button onclick="scrollRow('row-widescreen-spotlight', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-widescreen-spotlight', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 16:9 Widescreen Rail Container -->
-      <div class="relative">
-        <div id="row-widescreen-spotlight" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 2: TOP 10 TODAY (Stylized Gold Numbers)               -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="row-top10-section">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Top 10 Today</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">The most watched movies &amp; series streamed globally in the last 24 hours</p>
-        </div>
-
-        <!-- Rail Nav Chevrons -->
-        <div class="hidden sm:flex items-center gap-2">
-          <button onclick="scrollRow('row-top10', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-top10', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Top 10 Rail -->
-      <div class="relative">
-        <div id="row-top10" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 3: INTERACTIVE TABBED SLIDER (Movies vs TV Series)    -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-tabbed">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Trending Cinema &amp; Television</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Toggle between box-office feature films and binge-worthy television</p>
-        </div>
-
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <!-- Interactive Segmented Switcher -->
-          <div class="tab-switcher">
-            <button id="tab-btn-movies" onclick="switchTab('movies')" class="tab-btn active">
-              🎬 Trending Movies
-            </button>
-            <button id="tab-btn-tv" onclick="switchTab('tv')" class="tab-btn">
-              📺 Top TV Series
-            </button>
-          </div>
-
-          <!-- Rail Nav Chevrons -->
-          <div class="hidden sm:flex items-center gap-2">
-            <button onclick="scrollRow('row-tabbed-slider', 'left')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-              <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button onclick="scrollRow('row-tabbed-slider', 'right')" class="row-nav-btn w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-              <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabbed Rail -->
-      <div class="relative">
-        <div id="row-tabbed-slider" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 4: LATEST 4K RELEASES & JUST ADDED                   -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-latest">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Latest 4K Releases</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Fresh theatrical releases and newly added HD catalog titles</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="/movie/" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
-            <span>View All</span>
-            <svg class="w-3.5 h-3.5 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <button onclick="scrollRow('row-latest', 'left')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-latest', 'right')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Latest Rail -->
-      <div class="relative">
-        <div id="row-latest" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- SLIDER 5: BINGE-WORTHY TV SERIES & COMPLETE SEASONS           -->
-    <!-- ============================================================ -->
-    <section class="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-14 pt-8 sm:pt-12 relative group" id="section-series">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span>Binge-Worthy TV Series &amp; Complete Seasons</span>
-          </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Stream full seasons, trending drama, anime &amp; limited series in 4K UHD</p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="/tv-shows" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 mr-2 transition-colors">
-            <span>View All</span>
-            <svg class="w-3.5 h-3.5 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
-          <button onclick="scrollRow('row-series', 'left')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll left">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <button onclick="scrollRow('row-series', 'right')" class="row-nav-btn w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-slate-300 hover:text-amber-400" aria-label="Scroll right">
-            <svg class="w-4 h-4 stroke-current fill-none stroke-2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- TV Series Rail -->
-      <div class="relative">
-        <div id="row-series" class="chd-rail">
-          <!-- Populated dynamically via engine.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================ -->
     <!-- OFFICIAL STREAMING HUB (VISIBLE SEO H1)                      -->
     <!-- ============================================================ -->
     <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-16 sm:pt-20">
@@ -818,7 +575,7 @@
             <li><a href="/movie/" class="hover:text-amber-400 transition-colors">Movies Catalog</a></li>
             <li><a href="/tv-shows" class="hover:text-amber-400 transition-colors">TV Shows &amp; Series</a></li>
             <li><a href="/blog/" class="hover:text-amber-400 transition-colors">Blog &amp; Guides</a></li>
-            <li><a href="/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Today</a></li>
+            <li><a href="/#top10Grid" class="hover:text-amber-400 transition-colors">Top 10 Today</a></li>
             <li><a href="/app" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span class="text-amber-400 font-bold">CineHD App</span></a></li>
           </ul>
         </div>
@@ -859,6 +616,17 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c12457fdbddb453e90b9cc1fca43f853","r":1,"spa":2}' crossorigin="anonymous"></script>
   <script src="/config.js"></script>
   <script src="/js/play-ticket.js"></script>
+  <script>
+window.toggleFaq = function (button) {
+  var content = button.nextElementSibling;
+  var icon = button.querySelector('.faq-chevron');
+  var isOpen = content && content.classList.contains('open');
+  document.querySelectorAll('.chd-faq-content').forEach(function (c) { c.classList.remove('open'); });
+  document.querySelectorAll('.faq-chevron').forEach(function (i) { i.classList.remove('rotate-180'); });
+  if (content && !isOpen) { content.classList.add('open'); if (icon) icon.classList.add('rotate-180'); }
+};
+</script>
+  <script src="/js/common.js?v=land-hybrid3"></script>
   <script src="/js/direct-link.js" defer></script>
 </body>
 </html>
