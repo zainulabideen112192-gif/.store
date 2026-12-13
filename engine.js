@@ -1,7 +1,7 @@
 // CineHD 4K Ultra HD Streaming Engine
 // Core client engine for live TMDB content, 16:9 widescreen spotlight, Top 10, tabbed sliders, and sub-1.2s LCP
 
-const TMDB_API_KEY = 'b31d2e5f33b74ffa7b3b483ff353f760';
+const TMDB_API_KEY = '26eca294d39ba7d5045f8f78840603fc';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_POSTER_URL = 'https://image.tmdb.org/t/p/w342';
 const TMDB_BACKDROP_URL = typeof window !== 'undefined' && window.innerWidth <= 768 

@@ -2,8 +2,13 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <!-- Google tag (gtag.js) -->
-  
-  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRN0LJJ7P1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRN0LJJ7P1');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Watch Free HD Movies Online - CineHD</title>
@@ -12,7 +17,7 @@
   
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://cinehd.store/movie/">
+  <link rel="canonical" href="https://cinehd.store/movies">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261126_gold">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=20261126_gold">
@@ -25,7 +30,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CineHD">
-  <meta property="og:url" content="https://cinehd.store/movie/">
+  <meta property="og:url" content="https://cinehd.store/movies">
   <meta property="og:title" content="Watch Free HD Movies Online - CineHD">
   <meta property="og:description" content="Explore and stream thousands of latest movies in full 1080p and 4K Ultra HD for free. Zero sign-up required.">
   <meta property="og:image" content="https://cinehd.store/og-image.jpg">
@@ -54,8 +59,8 @@
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://cinehd.store/movie#collection",
-        "url": "https://cinehd.store/movie",
+        "@id": "https://cinehd.store/movies#collection",
+        "url": "https://cinehd.store/movies",
         "name": "CineHD Movies - Watch Free HD Movies Online",
         "description": "Stream thousands of full-length movies online in 1080p and 4K for free.",
         "potentialAction": {
@@ -71,7 +76,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cinehd.store/" },
-          { "@type": "ListItem", "position": 2, "name": "Movies", "item": "https://cinehd.store/movie" }
+          { "@type": "ListItem", "position": 2, "name": "Movies", "item": "https://cinehd.store/movies" }
         ]
       }
     ]
@@ -90,10 +95,7 @@
     }
   </style>
 
-  <!-- Dedicated catalog engine -->
-  <script src="/content-filter.js" defer></script>
-  <script src="/client-shield.js" defer></script>
-  <script src="/movies.js?v=20261212_r1" defer></script>
+  <!-- Dedicated catalog engine -->`n`n<script src="/movies.js" defer></script>
   <!-- CINEHD_HEADER_SCRIPTS_START -->
   <!-- CINEHD_HEADER_SCRIPTS_END -->
 </head>
@@ -361,7 +363,7 @@
         
         <!-- Col 1: Brand & Bio -->
         <div class="space-y-3 md:col-span-1">
-          <a href="/home/" class="flex items-center gap-2.5 select-none" title="CineHD Home">
+          <a href="/" class="flex items-center gap-2.5 select-none" title="CineHD Home">
             <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_12px_rgba(245,158,11,0.4)]">
               <svg class="w-4 h-4 fill-slate-950 ml-0.5" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
             </div>
@@ -376,9 +378,10 @@
         <div>
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400 mb-3">Explore</h4>
           <ul class="space-y-2 text-xs text-slate-300">
-            <li><a href="/home/" class="hover:text-amber-400 transition-colors">Home</a></li>
+            <li><a href="/" class="hover:text-amber-400 transition-colors">Home</a></li>
             <li><a href="/movie/" class="hover:text-amber-400 transition-colors">Movies Catalog</a></li>
             <li><a href="/tv-shows" class="hover:text-amber-400 transition-colors">TV Shows &amp; Series</a></li>
+            <li><a href="/blog/" class="hover:text-amber-400 transition-colors">Blog &amp; Guides</a></li>
             <li><a href="/#row-top10" class="hover:text-amber-400 transition-colors">Top 10 Today</a></li>
             <li><a href="/app" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span class="text-amber-400 font-bold">CineHD App</span></a></li>
           </ul>
@@ -477,6 +480,8 @@
   </script>
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c12457fdbddb453e90b9cc1fca43f853","r":1,"spa":2}' crossorigin="anonymous"></script>
+  <script src="/config.js"></script>
+  <script src="/js/play-ticket.js"></script>
   <script src="/js/direct-link.js" defer></script>
 </body>
 </html>

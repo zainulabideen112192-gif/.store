@@ -1,4 +1,4 @@
-/* Landing guide: header + hero search → full-page overlay (cinehdx-style) */
+/* Landing guide: header + hero search → full-page overlay (landing-overlay) */
 (function () {
   var body = document.body;
   var overlay = document.getElementById('lp-search-overlay');
@@ -10,9 +10,9 @@
   function goHomeSearch(q) {
     var term = String(q || '').trim();
     if (term) {
-      window.location.href = '/home/?search=' + encodeURIComponent(term);
+      window.location.href = '/?search=' + encodeURIComponent(term);
     } else {
-      window.location.href = '/home/';
+      window.location.href = '/';
     }
   }
 

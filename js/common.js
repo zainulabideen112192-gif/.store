@@ -930,7 +930,7 @@ async function bootHome() {
   applyPageSeo({
     title: SITE_NAME + " - Watch Free HD Movies & TV Shows Online",
     description: "Browse trending movies and TV shows on " + SITE_NAME + ". Discover latest releases, popular series, top-rated titles, and new episodes to stream free in HD.",
-    canonical: SITE_URL + "/home/",
+    canonical: SITE_URL + "/",
     robots: "index, follow",
     syncH1: false,
   });
